@@ -3,1673 +3,1395 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Leos Bergwelt — Ein Rückzugsort in den Allgäuer Alpen</title>
-<link rel="icon" href="assets/images/logo/leos_bergwelt_favicon.png" />
+<title>Kleinwalsertal Lodge — Ferienwohnungen in Baad, Mittelberg</title>
+<meta name="description" content="8 moderne Ferienwohnungen im Herzen des Kleinwalsertals. Ski, Wandern, Natur — willkommen in Baad, Mittelberg, Österreich." />
+<link rel="icon" href="assets/logo-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Non-blocking font load: renders with fallback immediately, swaps in when ready -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Chivo+Mono:wght@400;500&display=swap" as="style" onload="this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" as="style" onload="this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet"></noscript>
 <style>
+/* ═══════════════════════════════════════
+   TOKENS — Jägerhof-inspired palette
+════════════════════════════════════════ */
 :root {
-  --bg: oklch(0.97 0.005 85);
-  --bg-warm: oklch(0.94 0.008 82);
-  --ink: oklch(0.20 0.015 150);
-  --ink-soft: oklch(0.32 0.012 140);
-  --stone: oklch(0.40 0.010 95);
-  --stone-soft: oklch(0.72 0.006 90);
-  --line: oklch(0.85 0.008 85);
-  --line-strong: oklch(0.78 0.01 85);
-  --ember: oklch(0.55 0.09 55);
-  --ember-soft: oklch(0.70 0.06 60);
-  --dark: oklch(0.18 0.012 150);
-  --dark-paper: oklch(0.22 0.014 145);
+  --pine:       #2f4f3e;
+  --pine-dark:  #1a3b29;
+  --off-white:  #e9e1d6;
+  --white:      #faf8f4;
+  --clay:       #c66a3c;
+  --moss:       #6c8a5e;
+  --charcoal:   #3b3b3b;
 
-  --serif: "Spectral", "Georgia", serif;
-  --sans: "Barlow", -apple-system, "Helvetica Neue", sans-serif;
-  --mono: "Chivo Mono", ui-monospace, "SF Mono", monospace;
+  --serif: 'Gilda Display', 'Times New Roman', serif;
+  --sans:  'Barlow', -apple-system, sans-serif;
 
   --maxw: 1440px;
-  --pad: clamp(20px, 4vw, 64px);
+  --pad:  clamp(20px, 4vw, 72px);
+  --ease: cubic-bezier(.22,.6,.2,1);
 
-  --ease: cubic-bezier(.2,.6,.2,1);
-
-  --hero-top-space: 140px;
+  /* fluid type scale (Jägerhof approach) */
+  --t-display: clamp(3.2rem, 9vw, 10rem);
+  --t-h1:      clamp(2.5rem, 5.5vw, 5.2rem);
+  --t-h2:      clamp(2rem,   3.8vw, 3.3rem);
+  --t-h3:      clamp(1.4rem, 2vw,   1.85rem);
+  --t-lg:      clamp(1.1rem, 1.4vw, 1.35rem);
+  --t-sm:      0.8125rem;
+  --t-xs:      0.6875rem;
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* ═══════════════════════════════════════
+   RESET
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; height: 100%; }
 body {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--white);
+  color: var(--charcoal);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-img, svg { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+ul, ol { list-style: none; }
 
-/* ===== NAV ===== */
+/* ═══════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  padding: 18px var(--pad);
-  transition: background .5s var(--ease), backdrop-filter .5s var(--ease), border-color .5s var(--ease), color .5s var(--ease);
-  border-bottom: 1px solid transparent;
-  color: oklch(0.96 0.008 85);
-  mix-blend-mode: normal;
+  position: fixed; inset: 0 0 auto;
+  z-index: 200;
+  padding: 0 var(--pad);
+  transition:
+    background .5s var(--ease),
+    backdrop-filter .5s var(--ease),
+    color .5s var(--ease);
+  color: var(--white);
 }
 .nav--scrolled {
-  background: color-mix(in oklab, var(--bg) 86%, transparent);
-  backdrop-filter: saturate(1.2) blur(12px);
-  -webkit-backdrop-filter: saturate(1.2) blur(12px);
-  border-bottom-color: var(--line);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--charcoal) 10%, transparent);
+  color: var(--charcoal);
 }
 .nav__inner {
   max-width: var(--maxw); margin: 0 auto;
-  display: flex; align-items: center; gap: 32px;
+  height: 72px;
+  display: flex; align-items: center; gap: 40px;
 }
-.nav__mark {
-  display: flex; align-items: center; gap: 10px;
+.nav__brand {
+  font-family: var(--serif); font-size: 17px;
+  letter-spacing: .01em; flex-shrink: 0;
+  display: flex; align-items: center; gap: 11px;
 }
-.nav__logo {
-  display: block;
-  width: auto;
-  height: clamp(44px, 5.6vw, 64px);
-  transform-origin: left center;
-  /* Invert to white when nav is over the dark hero */
-  filter: brightness(0) invert(1);
-  transition: transform .5s var(--ease), filter .5s var(--ease);
-}
-/* When scrolled: undo invert so logo shows in its natural dark color */
-.nav--scrolled .nav__logo { filter: none; }
+.nav__brand svg { flex-shrink: 0; }
 .nav__links {
   display: flex; gap: 28px; margin-left: auto;
-  font-size: 13.5px; letter-spacing: .04em;
+  font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase; font-weight: 400;
 }
 .nav__links a {
   position: relative; padding: 4px 0;
+  transition: color .3s;
 }
 .nav__links a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
   height: 1px; background: currentColor;
-  transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
 }
 .nav__links a:hover::after { transform: scaleX(1); }
-.nav__cta {
-  display: inline-flex; align-items: center; gap: 10px;
-  border: 1px solid currentColor; border-radius: 999px;
-  padding: 9px 16px 9px 18px; font-size: 13px; letter-spacing: .04em;
-  transition: background .35s var(--ease), color .35s var(--ease);
+.nav__book {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--clay); color: var(--white);
+  padding: 10px 22px;
+  font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase;
+  transition: background .35s var(--ease);
+  flex-shrink: 0;
 }
-.nav__cta svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
-.nav__cta:hover { background: var(--ember); border-color: var(--ember); color: oklch(0.97 0.01 85); }
-.nav--scrolled .nav__cta:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.nav__cta:hover svg { transform: translateX(3px); }
+.nav__book:hover { background: color-mix(in srgb, var(--clay) 80%, var(--pine)); }
+.nav--scrolled .nav__book { background: var(--clay); color: var(--white); }
 
-/* ===== HAMBURGER BUTTON ===== */
+/* Hamburger */
 .nav__burger {
-  display: none;
-  flex-direction: column; justify-content: center; align-items: center;
-  gap: 5px; width: 36px; height: 36px; padding: 6px;
-  cursor: pointer; flex-shrink: 0;
+  display: none; flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; width: 36px; height: 36px; cursor: pointer; flex-shrink: 0; padding: 6px;
 }
-.burger__line {
+.burger__bar {
   display: block; width: 20px; height: 1.5px;
-  background: currentColor; border-radius: 2px;
-  transform-origin: center;
-  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1),
-              opacity 0.3s ease, width 0.3s ease;
+  background: currentColor; transform-origin: center;
+  transition: transform .45s cubic-bezier(.76,0,.24,1), opacity .3s, width .3s;
 }
-.nav__burger.is-open .burger__line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.nav__burger.is-open .burger__line:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.nav__burger.is-open .burger__line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav__burger.is-open .burger__bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav__burger.is-open .burger__bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav__burger.is-open .burger__bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* ===== MOBILE MENU OVERLAY ===== */
-.mobile-menu {
-  position: fixed; inset: 0; z-index: 48;
-  background: oklch(0.11 0.028 145);
-  color: oklch(0.95 0.01 85);
-  /* Expand from where the hamburger sits — top right */
-  clip-path: circle(0% at calc(100% - 38px) 38px);
-  transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+/* Mobile menu */
+.mob-menu {
+  position: fixed; inset: 0;
+  z-index: 190;
+  background: var(--pine-dark); color: var(--off-white);
+  clip-path: circle(0% at calc(100% - 36px) 36px);
+  transition: clip-path .65s cubic-bezier(.76,0,.24,1);
   pointer-events: none;
-  display: flex; flex-direction: column;
-  justify-content: flex-start;
-  padding: 116px var(--pad) clamp(40px, 8vw, 80px);
-  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 100px var(--pad) clamp(48px,8vw,80px);
 }
-.mobile-menu.is-open {
-  clip-path: circle(200% at calc(100% - 38px) 38px);
-  pointer-events: all;
-}
-
-/* Stagger the link reveals */
-.mobile-menu__nav {
-  display: flex; flex-direction: column; gap: 4px;
-  margin-bottom: clamp(40px, 8vw, 64px);
-}
-.mobile-menu__item {
-  display: flex; align-items: baseline; gap: 16px;
-  padding: clamp(14px, 3vw, 20px) 0;
-  border-bottom: 1px solid oklch(0.95 0.01 85 / .1);
+.mob-menu.is-open { clip-path: circle(200% at calc(100% - 36px) 36px); pointer-events: all; }
+.mob-menu__nav { display: flex; flex-direction: column; margin-bottom: 48px; }
+.mob-menu__item {
+  display: flex; align-items: baseline; gap: 20px;
+  padding: clamp(14px,3vw,22px) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--off-white) 12%, transparent);
   opacity: 0; transform: translateY(24px);
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.34,1.2,.64,1);
 }
-.mobile-menu.is-open .mobile-menu__item:nth-child(1) { transition-delay: 0.14s; opacity: 1; transform: none; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(2) { transition-delay: 0.20s; opacity: 1; transform: none; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(3) { transition-delay: 0.26s; opacity: 1; transform: none; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(4) { transition-delay: 0.32s; opacity: 1; transform: none; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(5) { transition-delay: 0.38s; opacity: 1; transform: none; }
-.mobile-menu.is-open .mobile-menu__item:nth-child(6) { transition-delay: 0.44s; opacity: 1; transform: none; }
-.mobile-menu__num {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-  color: oklch(0.95 0.01 85 / .35); min-width: 28px;
+.mob-menu.is-open .mob-menu__item:nth-child(1) { transition-delay:.12s; opacity:1; transform:none; }
+.mob-menu.is-open .mob-menu__item:nth-child(2) { transition-delay:.18s; opacity:1; transform:none; }
+.mob-menu.is-open .mob-menu__item:nth-child(3) { transition-delay:.24s; opacity:1; transform:none; }
+.mob-menu.is-open .mob-menu__item:nth-child(4) { transition-delay:.30s; opacity:1; transform:none; }
+.mob-menu.is-open .mob-menu__item:nth-child(5) { transition-delay:.36s; opacity:1; transform:none; }
+.mob-menu__num { font-size: var(--t-xs); letter-spacing:.14em; color: color-mix(in srgb, var(--off-white) 30%, transparent); min-width:28px; }
+.mob-menu__link {
+  font-family: var(--serif);
+  font-size: clamp(34px,9vw,56px); line-height:1.05; letter-spacing:-.025em;
+  transition: color .3s, transform .3s;
 }
-.mobile-menu__link {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(36px, 9vw, 58px); line-height: 1;
-  letter-spacing: -0.02em;
-  transition: color 0.3s ease, transform 0.3s ease;
-  display: block;
+.mob-menu__link:hover { color: var(--moss); transform: translateX(6px); }
+.mob-menu__foot {
+  opacity:0; transform:translateY(12px);
+  transition: opacity .45s ease .44s, transform .45s ease .44s;
 }
-.mobile-menu__link:hover { color: var(--ember); transform: translateX(6px); }
+.mob-menu.is-open .mob-menu__foot { opacity:1; transform:none; }
+.mob-menu__contact { font-size: 14px; color: color-mix(in srgb, var(--off-white) 45%, transparent); line-height:2.4; }
+.mob-menu__contact a { color: color-mix(in srgb, var(--off-white) 72%, transparent); transition: color .2s; }
+.mob-menu__contact a:hover { color: var(--moss); }
 
-.mobile-menu__foot {
-  display: flex; flex-direction: column; gap: 20px;
-  opacity: 0; transform: translateY(16px);
-  transition: opacity 0.45s ease 0.46s, transform 0.45s ease 0.46s;
-}
-.mobile-menu.is-open .mobile-menu__foot { opacity: 1; transform: none; }
-.mobile-menu__cta {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .1em;
-  text-transform: uppercase;
-  border: 1px solid oklch(0.95 0.01 85 / .4); border-radius: 999px;
-  padding: 12px 20px;
-  transition: background 0.3s ease, border-color 0.3s ease;
-  align-self: flex-start;
-}
-.mobile-menu__cta:hover { background: var(--ember); border-color: var(--ember); }
-.mobile-menu__cta svg { width: 14px; height: 14px; }
-.mobile-menu__loc {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
-  text-transform: uppercase; color: oklch(0.95 0.01 85 / .3);
-}
-
-/* ===== HERO ===== */
+/* ═══════════════════════════════════════
+   HERO — Jägerhof rotating-text style
+════════════════════════════════════════ */
 .hero {
   position: relative;
-  height: 100vh; min-height: 720px;
-  color: oklch(0.97 0.01 85);
-  overflow: hidden;
+  height: 100svh; min-height: 720px;
   display: flex; flex-direction: column;
-}
-.hero__media { position: absolute; inset: 0; z-index: 0; will-change: transform; }
-.hero__img { position: absolute; inset: -4% -2% -10% -2%; }
-.hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero__img::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 28% 45%, rgba(8,6,4,.72) 0%, rgba(8,6,4,.45) 40%, rgba(8,6,4,.15) 70%, rgba(8,6,4,0) 100%),
-    linear-gradient(180deg, rgba(8,6,4,.5) 0%, rgba(8,6,4,.2) 40%, rgba(8,6,4,0) 65%, rgba(8,6,4,.35) 100%);
-  pointer-events: none;
-}
-
-.hero__frame {
-  position: relative; z-index: 2;
-  flex: 1;
-  max-width: var(--maxw); width: 100%; margin: 0 auto;
-  padding: 0 var(--pad);
-  display: flex; flex-direction: column; justify-content: flex-end;
-  padding-top: var(--hero-top-space);
-  padding-bottom: clamp(80px, 14vh, 140px);
-}
-.hero__meta {
-  display: flex; align-items: center; gap: 14px;
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em;
-  text-transform: uppercase;
-  color: oklch(0.95 0.01 85 / .85);
-}
-.hero--anim .hero__meta { opacity: 0; animation: riseFade 1.2s var(--ease) .3s forwards; }
-.meta__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember-soft); box-shadow: 0 0 12px var(--ember); }
-.meta__sep { opacity: .5; }
-
-.hero__title {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(52px, 10vw, 148px);
-  line-height: .94;
-  letter-spacing: -0.025em;
-  margin: 22px 0 0;
-  max-width: 14ch;
-  text-wrap: balance;
-  text-shadow:
-    0 0 1px rgba(0,0,0,.95),
-    0 2px 10px rgba(0,0,0,.85),
-    0 6px 28px rgba(0,0,0,.7);
-}
-.hero__title em { font-style: italic; font-weight: 300; color: oklch(0.97 0.012 80); }
-.hero__title .line { display: block; }
-.hero__title .line:nth-child(1) { animation-delay: .15s; }
-.hero__title .line:nth-child(2) { animation-delay: .35s; }
-/* Tagline line: smaller, italic, subordinate to brand name */
-.hero__tagline {
-  font-size: clamp(18px, 2.8vw, 46px);
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-
-.hero__sub {
-  max-width: 46ch; margin-top: 28px;
-}
-.hero--anim .hero__sub { opacity: 0; animation: riseFade 1.2s var(--ease) .7s forwards; }
-.hero__sub p {
-  font-size: clamp(15px, 1.15vw, 17px);
-  line-height: 1.6; color: oklch(0.95 0.01 85 / .82);
-  margin: 0;
-}
-
-.hero__actions {
-  margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px;
-}
-.hero--anim .hero__actions { opacity: 0; animation: riseFade 1.2s var(--ease) .9s forwards; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 22px; border-radius: 999px;
-  font-size: 13.5px; letter-spacing: .04em;
-  transition: transform .4s var(--ease), background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
-  border: 1px solid transparent;
-}
-.btn svg { width: 15px; height: 15px; transition: transform .4s var(--ease); }
-.btn:hover svg { transform: translateX(4px); }
-.btn--primary {
-  background: oklch(0.97 0.01 85);
-  color: var(--ink);
-}
-.btn--primary:hover { background: var(--ember); color: oklch(0.97 0.01 85); }
-.btn--ghost {
-  border-color: oklch(0.95 0.01 85 / .55);
-  color: oklch(0.97 0.01 85);
-}
-.btn--ghost:hover { border-color: oklch(0.97 0.01 85); background: oklch(0.97 0.01 85 / .08); }
-.btn--full { width: 100%; justify-content: space-between; padding: 16px 22px; }
-
-.hero__foot {
-  position: relative; z-index: 2;
-  max-width: var(--maxw); width: 100%; margin: 0 auto;
-  padding: 0 var(--pad) 28px;
-  display: flex; justify-content: center;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
-  color: oklch(0.95 0.01 85 / .75);
-  border-top: 1px solid oklch(0.95 0.01 85 / .22);
-  padding-top: 20px;
-}
-.hero--anim .hero__foot { opacity: 0; animation: riseFade 1.2s var(--ease) 1.1s forwards; }
-.foot__col { display: flex; flex-direction: column; gap: 4px; }
-.foot__k { opacity: .55; }
-.foot__v { letter-spacing: .06em; }
-.foot__right { text-align: right; align-items: flex-end; }
-.foot__scroll { flex-direction: row; align-items: center; gap: 12px; justify-content: center; align-self: end; }
-.foot__line { width: 1px; height: 32px; background: oklch(0.95 0.01 85 / .6); animation: scrollHint 1.8s var(--ease) infinite; transform-origin: top; }
-
-@keyframes riseFade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes scrollHint {
-  0% { transform: scaleY(0); transform-origin: top; }
-  50% { transform: scaleY(1); transform-origin: top; }
-  51% { transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
-/* ===== SHARED ===== */
-.eyebrow {
-  display: inline-flex; align-items: baseline; gap: 10px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--stone);
-}
-.eyebrow__num { color: var(--ember); }
-.eyebrow--light { color: oklch(0.85 0.01 85 / .75); }
-.eyebrow--light .eyebrow__num { color: var(--ember-soft); }
-
-/* Reveal */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-
-/* ===== INTRO ===== */
-.intro {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: clamp(20px, 3vw, 40px) var(--pad) clamp(70px, 10vw, 120px);
-}
-.intro__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "eyebrow eyebrow"
-    "title   body"
-    "facts   facts";
-  gap: clamp(30px, 4vw, 64px) clamp(40px, 6vw, 96px);
-}
-.intro__eyebrow {
-  grid-area: eyebrow;
-  display: flex; align-items: baseline; gap: 12px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--stone);
-  padding-bottom: 16px; border-bottom: 1px solid var(--line);
-}
-.intro__eyebrow .eyebrow__num { color: var(--ember); }
-.intro__title {
-  grid-area: title;
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(32px, 3.6vw, 56px);
-  line-height: 1.08; letter-spacing: -0.012em;
-  margin: 0; max-width: 18ch;
-  text-wrap: pretty;
-}
-.intro__title em { font-style: italic; color: var(--ember); }
-.intro__body {
-  grid-area: body;
-  font-size: 16.5px; line-height: 1.7; color: var(--ink-soft);
-  max-width: 50ch; align-self: center;
-}
-.intro__body p { margin: 0 0 14px; }
-.intro__facts {
-  grid-area: facts; list-style: none; margin: 0; padding: 36px 0 0;
-  border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: clamp(32px, 6vw, 80px);
-}
-.intro__facts li {
-  display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
-}
-.fact__n {
-  font-family: var(--serif); font-size: clamp(26px, 2.6vw, 36px); font-weight: 300;
-  letter-spacing: -0.01em; line-height: 1; color: var(--ember);
-}
-.fact__l {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--stone);
-}
-
-/* ===== STAY ===== */
-.stay {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: clamp(60px, 9vw, 120px) var(--pad);
-}
-.stay__head {
-  display: grid; grid-template-columns: auto 1fr; gap: 24px 48px; align-items: end;
-  padding-bottom: 48px; border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(40px, 6vw, 72px);
-}
-.stay__title {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(30px, 3.2vw, 52px);
-  line-height: 1.1; margin: 0; letter-spacing: -0.012em;
-  max-width: 22ch; text-wrap: balance;
-}
-.stay__title em { font-style: italic; color: var(--ember); }
-.stay__grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 40px);
-}
-.room { display: flex; flex-direction: column; gap: 22px; }
-.room:nth-child(2) { margin-top: clamp(40px, 6vw, 80px); }
-.room:nth-child(3) { margin-top: 0; }
-
-.room__media {
-  position: relative; aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--line);
-  contain: layout;
 }
-.room__meta { display: flex; flex-direction: column; gap: 10px; }
-.room__idx {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--ember);
-}
-.room__name {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(26px, 2.4vw, 36px); margin: 0; letter-spacing: -0.01em;
-}
-.room__desc {
-  margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6;
-  max-width: 38ch;
-}
-.room__line {
-  display: flex; gap: 10px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--stone);
-  margin-top: 4px;
-}
-.stay__foot { margin-top: clamp(48px, 6vw, 80px); display: flex; justify-content: flex-end; }
-.link-arrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--serif); font-size: 19px; font-style: italic; font-weight: 300;
-  padding-bottom: 6px; border-bottom: 1px solid var(--ink);
-  transition: gap .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
-}
-.link-arrow svg { width: 18px; height: 18px; }
-.link-arrow:hover { gap: 18px; color: var(--ember); border-bottom-color: var(--ember); }
-
-/* ===== REVIEWS ===== */
-.reviews {
-  background: var(--bg-warm);
-  padding: clamp(80px, 11vw, 140px) 0 clamp(70px, 10vw, 120px);
-  border-top: 1px solid var(--line);
-}
-.reviews__inner {
-  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad);
-}
-.reviews__head {
-  display: grid; grid-template-columns: 1.5fr 1fr;
-  gap: clamp(32px, 5vw, 80px);
-  align-items: end;
-  padding-bottom: clamp(40px, 5vw, 56px);
-  border-bottom: 1px solid var(--line);
-}
-.reviews__hero {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(26px, 2.6vw, 38px); line-height: 1.32; letter-spacing: -0.005em;
-  color: var(--ink);
-  text-wrap: pretty;
-  margin: 0;
-  max-width: 32ch;
-}
-.reviews__hero::before {
-  content: "\201C";
-  display: block;
-  font-family: var(--serif); font-style: italic;
-  font-size: clamp(64px, 7vw, 96px);
-  line-height: 0.6; color: var(--ember);
-  margin-bottom: 12px;
-}
-.reviews__hero em { font-style: italic; color: var(--ember); }
-.reviews__hero-cite {
-  display: block; margin-top: 24px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone);
-  font-weight: 400;
-}
-.reviews__agg {
-  display: flex; flex-direction: column; gap: 6px;
-  text-align: right;
-  border-left: 1px solid var(--line);
-  padding-left: clamp(24px, 3vw, 40px);
-  align-self: stretch;
-  justify-content: center;
-}
-.reviews__agg-rating {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(56px, 6vw, 88px); line-height: 1;
-  color: var(--ember);
-  letter-spacing: -0.02em;
-}
-.reviews__agg-stars {
-  font-size: 14px; letter-spacing: 0.15em; color: var(--ember-soft);
-  margin: 4px 0 12px;
-}
-.reviews__agg-meta {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone);
-  display: flex; flex-direction: column; gap: 4px;
-}
-.reviews__agg-meta strong { color: var(--ink); font-weight: 500; }
-.reviews__grid {
-  margin-top: clamp(40px, 5vw, 56px);
-}
-.reviews__track {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: clamp(24px, 3vw, 40px);
-}
-.reviews__dots { display: none; }
-.reviews__controls { display: none; }
-.review {
-  display: flex; flex-direction: column; gap: 18px;
-  padding: clamp(24px, 2.5vw, 32px) 0;
-  border-top: 1px solid transparent;
-}
-.review__text {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(15.5px, 1.15vw, 17px); line-height: 1.55;
-  color: var(--ink-soft); margin: 0;
-  text-wrap: pretty;
-}
-.review__cite {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone);
-  margin-top: auto; padding-top: 4px;
-}
-.review__cite::before {
-  content: ""; display: inline-block; width: 18px; height: 1px; background: var(--ember);
-}
-.reviews__foot {
-  margin-top: clamp(40px, 5vw, 56px);
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 20px;
-  padding-top: clamp(28px, 3vw, 40px);
-  border-top: 1px solid var(--line);
-}
-.reviews__source {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone);
-}
-@media (max-width: 1024px) {
-  .reviews__head { grid-template-columns: 1fr; align-items: start; }
-  .reviews__agg {
-    border-left: none; border-top: 1px solid var(--line);
-    padding-left: 0; padding-top: 28px;
-    text-align: left; flex-direction: row; align-items: baseline;
-    flex-wrap: wrap; gap: 18px;
-  }
-  .reviews__track { grid-template-columns: 1fr; gap: 8px; }
-  .review { border-top: 1px solid var(--line); padding: 28px 0 4px; }
-}
-
-@media (max-width: 680px) {
-  .reviews__track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 0;
-  }
-  .reviews__track::-webkit-scrollbar { display: none; }
-  .reviews__track .review {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    border-top: 1px solid var(--line);
-    padding: 32px 0 8px;
-    min-width: 0;
-  }
-  .reviews__controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 24px;
-    gap: 12px;
-  }
-  .reviews__dots {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .reviews__dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--stone);
-    border: none; cursor: pointer; padding: 0;
-    opacity: 0.35;
-    transition: background 0.2s, width 0.25s ease, border-radius 0.25s ease, opacity 0.2s;
-  }
-  .reviews__dot.active {
-    background: var(--ember);
-    width: 22px;
-    border-radius: 4px;
-    opacity: 1;
-  }
-  .reviews__arrow {
-    width: 40px; height: 40px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--ink);
-    flex-shrink: 0;
-    padding: 0;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .reviews__arrow:hover:not(:disabled) {
-    background: var(--ember);
-    border-color: var(--ember);
-    color: oklch(0.97 0.01 85);
-  }
-  .reviews__arrow:disabled {
-    opacity: 0.25;
-    cursor: default;
-  }
-}
-
-/* ===== REGION ===== */
-.region {
-  background: var(--dark);
-  color: oklch(0.93 0.012 85);
-  padding: clamp(100px, 14vw, 180px) 0 clamp(90px, 12vw, 160px);
-  position: relative;
-}
-.region__top {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: 0 var(--pad);
-  display: grid; grid-template-columns: auto 1fr; gap: 24px 56px; align-items: end;
-  padding-bottom: 64px;
-}
-.region__title {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(32px, 3.4vw, 54px); line-height: 1.08; letter-spacing: -0.012em;
-  margin: 0; max-width: 22ch;
-  color: oklch(0.96 0.012 85);
-}
-.region__title em { font-style: italic; color: var(--ember-soft); }
-
-.region__big {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: 0 var(--pad);
-}
-.region__media {
-  position: relative; aspect-ratio: 2 / 1;
-  overflow: hidden;
-  contain: layout;
-}
-.region__placeholder {
-  position: absolute; left: 20px; bottom: 18px;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
-  color: oklch(0.95 0.01 85 / .6); text-transform: uppercase;
-}
-
-.region__list {
-  max-width: var(--maxw); margin: clamp(60px, 8vw, 96px) auto 0;
-  padding: 0 var(--pad);
-  border-top: 1px solid oklch(0.95 0.01 85 / .14);
-}
-.ritem {
-  display: grid; grid-template-columns: 80px 1fr auto; gap: 32px;
-  padding: 34px 0; align-items: baseline;
-  border-bottom: 1px solid oklch(0.95 0.01 85 / .14);
-  transition: transform .5s var(--ease), background .5s var(--ease);
-}
-/* translateX instead of padding-left — compositor-only, no layout reflow */
-.ritem:hover { transform: translateX(12px); }
-.ritem__num {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ember-soft);
-}
-.ritem h3 {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(22px, 2vw, 28px); margin: 0 0 6px; letter-spacing: -0.01em;
-}
-.ritem p {
-  margin: 0; color: oklch(0.88 0.012 85 / .75); font-size: 15px; line-height: 1.55;
-  max-width: 56ch;
-}
-.ritem__meta {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ember-soft);
-  white-space: nowrap;
-}
-
-/* ===== QUOTE ===== */
-.quote {
-  max-width: var(--maxw); margin: 0 auto;
-  padding: clamp(110px, 16vw, 200px) var(--pad);
-  text-align: center;
-}
-.quote figure { margin: 0; }
-.quote blockquote {
-  margin: 0;
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(28px, 3.2vw, 52px); line-height: 1.18;
-  letter-spacing: -0.012em; max-width: 22ch; margin-inline: auto;
-  text-wrap: balance;
-}
-.quote blockquote em { font-style: italic; color: var(--ember); }
-.q-em {
-  font-family: var(--serif); font-style: italic;
-  font-weight: 300; color: #9A623B;
-}
-.quote figcaption {
-  margin-top: 32px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone);
-}
-
-/* ===== BOOK ===== */
-.book {
-  position: relative;
-  min-height: 680px;
-  display: grid; align-items: center;
-  padding: clamp(100px, 14vw, 160px) var(--pad);
-  overflow: hidden;
-  color: oklch(0.95 0.01 85);
-}
-.book__media { position: absolute; inset: 0; z-index: 0; }
-.book__media::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(8,6,4,.94) 0%, rgba(8,6,4,.78) 55%, rgba(8,6,4,.55) 100%);
-}
-.book__panel {
-  position: relative; z-index: 1;
-  max-width: var(--maxw); width: 100%; margin: 0 auto;
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 80px);
-  align-items: center;
-}
-.book__copy { grid-column: 1; grid-row: 1 / span 4; align-self: center; }
-.book__title {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(34px, 3.8vw, 60px); line-height: 1.08; letter-spacing: -0.012em;
-  margin: 20px 0 0; max-width: 20ch;
-}
-.book__title em { font-style: italic; color: var(--ember-soft); }
-.book__sub {
-  font-family: var(--serif); font-weight: 300; font-style: italic;
-  font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55;
-  color: oklch(0.88 0.012 85 / .8);
-  margin: 16px 0 0; max-width: 36ch;
-}
-.book__cta { margin-top: 28px; }
-
-/* ===== PRICES PANEL ===== */
-.book__prices {
-  grid-column: 2; grid-row: 1 / span 4;
-  align-self: center;
-  background: oklch(0.96 0.01 85 / .07);
-  border: 1px solid oklch(0.95 0.01 85 / .18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: clamp(24px, 2.8vw, 38px);
-  display: flex; flex-direction: column; gap: 0;
-}
-.prices__table {
-  display: grid; grid-template-columns: 1fr auto auto;
-  column-gap: 22px; margin-bottom: 4px;
-}
-.prices__col-head {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: oklch(0.88 0.01 85 / .55);
-  padding-bottom: 10px; text-align: right; white-space: nowrap;
-}
-.prices__col-head:first-child { text-align: left; }
-.prices__room {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(13px, 1.1vw, 15px); letter-spacing: -0.005em;
-  padding: 9px 0; align-self: center;
-  border-top: 1px solid oklch(0.95 0.01 85 / .12);
-}
-.prices__val {
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(17px, 1.5vw, 21px); text-align: right;
-  padding: 9px 0; white-space: nowrap; align-self: center;
-  border-top: 1px solid oklch(0.95 0.01 85 / .12);
-  color: oklch(0.95 0.01 85);
-}
-.prices__unit {
-  font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
-  text-transform: uppercase; color: oklch(0.88 0.01 85 / .4);
-  text-align: right; padding: 2px 0 14px;
-}
-.prices__unit:first-child { text-align: left; }
-.prices__seasons {
-  display: flex; flex-direction: column; gap: 5px;
-  padding: 16px 0; border-top: 1px solid oklch(0.95 0.01 85 / .2);
-  border-bottom: 1px solid oklch(0.95 0.01 85 / .2);
-  margin-bottom: 14px;
-}
-.prices__seasons > div {
-  display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
-}
-.prices__shead {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: oklch(0.88 0.01 85 / .55);
-  white-space: nowrap; flex-shrink: 0; min-width: 96px;
-}
-.prices__seasons span:not(.prices__shead) {
-  font-family: var(--serif); font-weight: 300; font-style: italic;
-  font-size: 13px; color: oklch(0.88 0.01 85 / .65); line-height: 1.4;
-}
-.prices__fees {
-  display: flex; flex-direction: column; gap: 4px;
-}
-.prices__fees span {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em;
-  text-transform: uppercase; color: oklch(0.85 0.01 85 / .5);
-  line-height: 1.6;
-}
-
-/* ===== ROOM PRICE HINT ===== */
-.room__price {
-  margin: 10px 0 0;
-  font-family: var(--serif); font-weight: 300; font-style: italic;
-  font-size: 15px; line-height: 1; color: var(--stone);
-}
-.room__price span { color: var(--ember); font-style: normal; font-weight: 400; }
-
-/* ===== FOOTER ===== */
-.foot {
-  background: var(--bg-warm);
-  padding: clamp(70px, 10vw, 120px) var(--pad) 28px;
-  color: var(--ink);
-  border-top: 1px solid var(--line);
-}
-.foot__grid {
-  max-width: var(--maxw); margin: 0 auto;
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: clamp(32px, 4vw, 72px);
-  padding-bottom: clamp(60px, 8vw, 96px);
-  border-bottom: 1px solid var(--line);
-}
-.foot__brand { display: flex; flex-direction: column; gap: 22px; max-width: 42ch; }
-.foot__logo { width: auto; height: 96px; display: block; object-fit: contain; object-position: left center; max-width: 200px; }
-.foot__tag { font-family: var(--serif); font-size: 17px; font-weight: 300; line-height: 1.55; margin: 0; color: var(--ink-soft); }
-.foot__tag em { font-style: italic; }
-.foot__col-nav { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-.foot__h {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--stone); margin-bottom: 8px;
-}
-.foot__col-nav a { color: var(--ink-soft); transition: color .3s var(--ease); }
-.foot__col-nav a:hover { color: var(--ember); }
-
-.foot__base {
-  max-width: var(--maxw); margin: 0 auto;
-  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-  padding-top: 24px;
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--stone);
-}
-.foot__base a { color: inherit; }
-.foot__base a:hover { color: var(--ember); }
-.foot__dot { opacity: .5; }
-.foot__spacer { flex: 1; }
-
-/* ===== MARK BAND ===== */
-.markband {
-  position: relative;
-  display: grid; grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: clamp(20px, 4vw, 48px);
-  max-width: var(--maxw); margin: 0 auto;
-  padding: clamp(40px, 6vw, 80px) var(--pad) clamp(30px, 4vw, 56px);
-}
-.markband__line { height: 1px; background: var(--line); }
-.markband__mark {
-  width: clamp(80px, 8vw, 120px); height: auto; display: block;
+.hero__bg {
+  position: absolute; inset: -8% -2%;
   will-change: transform;
 }
+.hero__bg img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero__bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--pine-dark) 65%, transparent) 0%,
+      color-mix(in srgb, var(--pine-dark) 20%, transparent) 44%,
+      color-mix(in srgb, var(--pine-dark) 8%, transparent) 62%,
+      color-mix(in srgb, var(--pine-dark) 56%, transparent) 100%);
+}
+.hero__frame {
+  position: relative; z-index: 2; flex: 1;
+  max-width: var(--maxw); width: 100%; margin: 0 auto;
+  padding: 72px var(--pad) 120px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  color: var(--off-white);
+}
+.hero__eyebrow {
+  font-size: var(--t-xs); letter-spacing: .22em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--off-white) 55%, transparent);
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp .8s var(--ease) .2s forwards;
+}
+.hero__headline {
+  font-family: var(--serif);
+  font-size: var(--t-display);
+  line-height: .96; letter-spacing: -.025em;
+  display: flex; flex-direction: column; gap: 0;
+}
+.hero__headline-static {
+  opacity: 0; animation: fadeUp 1s var(--ease) .35s forwards;
+}
+.hero__headline-variants {
+  position: relative; display: block;
+  height: calc(var(--t-display) * 2.1);
+  overflow: hidden;
+}
+.hero__variant {
+  position: absolute; top: 0; left: 0; right: 0;
+  font-style: italic;
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  opacity: 0; transform: translateY(100%);
+}
+.hero__variant.active {
+  opacity: 1; transform: translateY(0);
+}
+.hero__variant.leaving {
+  opacity: 0; transform: translateY(-100%);
+}
+.hero__sub {
+  margin-top: 32px; max-width: 48ch;
+  font-size: var(--t-lg); line-height: 1.65;
+  color: color-mix(in srgb, var(--off-white) 72%, transparent);
+  font-weight: 300;
+  opacity: 0; animation: fadeUp .9s var(--ease) .95s forwards;
+}
+.hero__cta {
+  margin-top: 40px;
+  opacity: 0; animation: fadeUp .9s var(--ease) 1.15s forwards;
+  display: flex; flex-wrap: wrap; gap: 14px;
+}
+.hero__cta a {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase;
+  padding: 14px 28px;
+  transition: background .35s var(--ease), color .35s, border-color .35s;
+}
+.hero__cta a:first-child {
+  background: var(--clay); color: var(--white);
+}
+.hero__cta a:first-child:hover {
+  background: color-mix(in srgb, var(--clay) 80%, var(--pine));
+}
+.hero__cta a:last-child {
+  border: 1px solid color-mix(in srgb, var(--off-white) 45%, transparent);
+  color: var(--off-white);
+}
+.hero__cta a:last-child:hover {
+  background: color-mix(in srgb, var(--off-white) 12%, transparent);
+}
+.hero__cta svg { width: 13px; height: 13px; transition: transform .35s var(--ease); }
+.hero__cta a:hover svg { transform: translateX(4px); }
 
-/* ===== ROOM SLIDER ===== */
-.room__slider { position: absolute; inset: 0; overflow: hidden; }
-.room__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
-.room__slide.is-active { opacity: 1; }
-.room__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.slider__prev,
-.slider__next {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  z-index: 3; width: 36px; height: 36px;
+/* scroll indicator */
+.hero__scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: color-mix(in srgb, var(--off-white) 45%, transparent);
+  font-size: var(--t-xs); letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; animation: fadeUp .8s var(--ease) 1.6s forwards;
+}
+.hero__scroll-line {
+  width: 1px; height: 48px; background: currentColor;
+  transform-origin: top;
+  animation: scrollPulse 2s ease-in-out 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: .5; }
+  50% { transform: scaleY(.4); opacity: .15; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ═══════════════════════════════════════
+   INTRO — "Erlebe das Kleinwalsertal"
+   Floating images on hover (Jägerhof style)
+════════════════════════════════════════ */
+.intro {
+  min-height: 100svh;
+  background: var(--off-white);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: clamp(100px,14vw,180px) var(--pad);
+}
+.intro__inner {
+  max-width: var(--maxw); width: 100%; margin: 0 auto;
+  position: relative;
+}
+.intro__label {
+  font-size: var(--t-xs); letter-spacing: .20em; text-transform: uppercase;
+  color: var(--moss); margin-bottom: 36px;
+  display: flex; align-items: center; gap: 14px;
+}
+.intro__label::before {
+  content: ''; width: 32px; height: 1px; background: currentColor;
+}
+.intro__heading {
+  font-family: var(--serif);
+  font-size: var(--t-h1);
+  line-height: 1.06; letter-spacing: -.025em;
+  color: var(--pine);
+  max-width: 18ch;
+  cursor: default;
+}
+.intro__heading em { font-style: italic; }
+/* Jagerhof-style: each word is a link that dims on hover except hovered word */
+.intro__heading .word-link {
+  display: inline;
+  transition: color .35s;
+}
+.intro__heading:hover .word-link { color: color-mix(in srgb, var(--pine) 25%, transparent); }
+.intro__heading .word-link:hover { color: var(--pine); }
+.intro__body {
+  margin-top: 44px; max-width: 52ch;
+  font-size: var(--t-lg); color: color-mix(in srgb, var(--charcoal) 70%, transparent);
+  line-height: 1.78; font-weight: 300;
+}
+.intro__body p { margin: 0 0 18px; }
+.intro__body p:last-child { margin: 0; }
+
+/* Floating decorative images (appear on interaction) */
+.intro__img {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0; transform: scale(.92);
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
+}
+.intro__img img { width: 100%; height: 100%; object-fit: cover; }
+.intro__img--1 { top: -8%; right: 3%; width: clamp(140px,16vw,260px); aspect-ratio: 3/4; }
+.intro__img--2 { top: 40%; right: 22%; width: clamp(100px,12vw,200px); aspect-ratio: 4/5; }
+.intro__img--3 { bottom: -12%; right: 6%; width: clamp(160px,18vw,290px); aspect-ratio: 1/1; }
+.intro__img--4 { bottom: 15%; left: 60%; width: clamp(120px,13vw,210px); aspect-ratio: 2/3; }
+.intro--hovered .intro__img--1 { opacity: 1; transform: none; transition-delay: 0s; }
+.intro--hovered .intro__img--2 { opacity: 1; transform: none; transition-delay: .08s; }
+.intro--hovered .intro__img--3 { opacity: 1; transform: none; transition-delay: .14s; }
+.intro--hovered .intro__img--4 { opacity: 1; transform: none; transition-delay: .06s; }
+
+.intro__actions { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 12px; }
+.intro__stats {
+  margin-top: clamp(56px,8vw,96px);
+  display: flex; flex-wrap: wrap; gap: clamp(36px,6vw,80px);
+  padding-top: clamp(40px,5vw,64px);
+  border-top: 1px solid color-mix(in srgb, var(--pine) 15%, transparent);
+}
+.intro__stat-num {
+  font-family: var(--serif);
+  font-size: clamp(40px,5.5vw,68px);
+  font-weight: 400; letter-spacing: -.04em; line-height: 1;
+  color: var(--pine); margin-bottom: 6px;
+}
+.intro__stat-label {
+  font-size: var(--t-xs); letter-spacing: .16em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--charcoal) 45%, transparent);
+}
+
+/* ═══════════════════════════════════════
+   SLIDER — 4-card Jägerhof style
+════════════════════════════════════════ */
+.slider-section {
+  background: var(--pine-dark);
+  padding: clamp(72px,10vw,128px) 0;
+  overflow: hidden;
+}
+.slider-section__header {
+  padding: 0 var(--pad);
+  max-width: var(--maxw); margin: 0 auto 48px;
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+}
+.slider-section__title {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  line-height: 1.08; letter-spacing: -.02em;
+  color: var(--off-white);
+}
+.slider-section__title em { font-style: italic; }
+.slider-section__nav {
+  display: flex; gap: 8px;
+}
+.slider-nav-btn {
+  width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--off-white) 25%, transparent);
   display: flex; align-items: center; justify-content: center;
-  background: oklch(0.10 0.01 150 / .45);
-  color: oklch(0.97 0.01 85);
-  border-radius: 50%; font-size: 18px; line-height: 1;
-  opacity: 0; transition: opacity .3s var(--ease), background .3s var(--ease);
-  user-select: none;
+  color: var(--off-white); cursor: pointer;
+  transition: background .3s, border-color .3s;
 }
-.room__media:hover .slider__prev,
-.room__media:hover .slider__next { opacity: 1; }
-.slider__prev:hover,
-.slider__next:hover { background: oklch(0.10 0.01 150 / .72); }
-.slider__prev { left: 10px; }
-.slider__next { right: 10px; }
-.slider__dots {
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 0; z-index: 3;
-}
-/* Dot buttons use padding for touch target; visual dot is via ::after */
-.slider__dot {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: transparent; padding: 0;
-  display: flex; align-items: center; justify-content: center;
-  transition: none;
-}
-.slider__dot::after {
-  content: ''; display: block;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: oklch(0.97 0.01 85 / .45);
-  transition: background .3s var(--ease), transform .25s var(--ease);
-}
-.slider__dot.is-active::after {
-  background: oklch(0.97 0.01 85);
-  transform: scale(1.25);
-}
-.slider__dot:focus-visible::after { outline: 2px solid oklch(0.97 0.01 85); outline-offset: 3px; }
+.slider-nav-btn:hover { background: var(--clay); border-color: var(--clay); }
+.slider-nav-btn svg { width: 18px; height: 18px; }
 
-/* ===== FOCUS & ACCESSIBILITY ===== */
-:focus-visible {
-  outline: 2px solid var(--ember);
-  outline-offset: 3px;
-  border-radius: 2px;
+.slider-track {
+  display: flex;
+  padding: 0 var(--pad);
+  gap: 16px;
+  transition: transform .65s var(--ease);
 }
-.slider__prev:focus-visible,
-.slider__next:focus-visible {
-  outline: 2px solid oklch(0.97 0.01 85);
-  outline-offset: 3px;
-  border-radius: 50%;
+.slider-item {
+  flex: 0 0 calc(min(420px, 65vw));
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/4; cursor: pointer;
 }
-.nav__cta:focus-visible { border-radius: 999px; }
-.btn:focus-visible { border-radius: 999px; }
+.slider-item__img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform .65s var(--ease);
+}
+.slider-item.active .slider-item__img { transform: scale(1); }
+.slider-item__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    transparent 40%,
+    color-mix(in srgb, var(--pine-dark) 72%, transparent) 100%);
+}
+.slider-item__content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: clamp(24px,4vw,48px);
+  color: var(--off-white);
+}
+.slider-item__num {
+  font-size: var(--t-xs); letter-spacing: .18em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--off-white) 40%, transparent);
+  margin-bottom: 10px;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.slider-item__title {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.5vw, 44px);
+  line-height: 1.05; letter-spacing: -.02em;
+  margin: 0 0 10px;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s var(--ease) .06s, transform .5s var(--ease) .06s;
+}
+.slider-item__desc {
+  font-size: 14px; line-height: 1.6;
+  color: color-mix(in srgb, var(--off-white) 68%, transparent);
+  max-width: 30ch; margin: 0 0 20px;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .5s var(--ease) .12s, transform .5s var(--ease) .12s;
+}
+.slider-item__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--clay);
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .5s var(--ease) .18s, transform .5s var(--ease) .18s, gap .3s;
+}
+.slider-item__link:hover { gap: 14px; }
+.slider-item__link svg { width: 13px; height: 13px; }
+.slider-item.active .slider-item__num,
+.slider-item.active .slider-item__title,
+.slider-item.active .slider-item__desc,
+.slider-item.active .slider-item__link { opacity: 1; transform: none; }
 
-/* ===== REDUCED MOTION ===== */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero--anim .hero__meta,
-  .hero--anim .hero__sub,
-  .hero--anim .hero__actions,
-  .hero--anim .hero__foot { opacity: 1; animation: none; }
-  .foot__line { animation: none; }
+/* ═══════════════════════════════════════
+   2-COL SECTIONS — alternating image/text
+════════════════════════════════════════ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+.split--reversed .split__img { order: 2; }
+.split--reversed .split__text { order: 1; }
+.split__img {
+  position: relative; overflow: hidden;
+}
+.split__img img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.2s var(--ease);
+}
+.split__img:hover img { transform: scale(1); }
+.split__text {
+  padding: clamp(64px,9vw,120px) clamp(36px,6vw,96px);
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--off-white);
+}
+.split--dark .split__text { background: var(--pine); color: var(--off-white); }
+.split__label {
+  font-size: var(--t-xs); letter-spacing: .20em; text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.split__label::before { content: ''; width: 24px; height: 1px; background: currentColor; flex-shrink: 0; }
+.split--dark .split__label { color: var(--moss); }
+.split:not(.split--dark) .split__label { color: var(--moss); }
+.split__title {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  line-height: 1.06; letter-spacing: -.022em;
+  margin: 0 0 24px; max-width: 16ch;
+}
+.split__title em { font-style: italic; }
+.split__body {
+  font-size: var(--t-lg); line-height: 1.75; font-weight: 300;
+  max-width: 46ch;
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  margin-bottom: 24px;
+}
+.split__list {
+  display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px;
+}
+.split__list li {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 14.5px; font-weight: 400;
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+.split__list li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--clay); flex-shrink: 0;
+}
+.split__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ═══════════════════════════════════════
+   MARQUEE — Scrolling title strip
+════════════════════════════════════════ */
+.marquee {
+  background: var(--pine);
+  padding: clamp(28px,4vw,48px) 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-flex; gap: 0;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marquee__track:hover { animation-play-state: paused; }
+.marquee__item {
+  display: inline-flex; align-items: center; gap: clamp(32px,4vw,72px);
+  padding: 0 clamp(24px,3vw,56px);
+}
+.marquee__text {
+  font-family: var(--serif);
+  font-size: clamp(28px,4vw,52px);
+  letter-spacing: -.02em;
+  color: var(--off-white); font-style: italic;
+  white-space: nowrap;
+}
+.marquee__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--clay); flex-shrink: 0;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 1024px) {
-  .nav__links { display: none; }
-  .nav__cta { margin-left: auto; } /* push CTA+burger to right when desktop links hidden */
+/* ═══════════════════════════════════════
+   REVIEWS — Gästestimmen
+════════════════════════════════════════ */
+.reviews {
+  background: var(--pine-dark);
+  color: var(--off-white);
+  padding: clamp(88px,12vw,160px) var(--pad);
+}
+.reviews__inner { max-width: var(--maxw); margin: 0 auto; }
+.reviews__head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 28px; flex-wrap: wrap;
+  margin-bottom: clamp(52px,7vw,88px);
+}
+.reviews__label {
+  font-size: var(--t-xs); letter-spacing: .20em; text-transform: uppercase;
+  color: var(--moss); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.reviews__label::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+.reviews__title {
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  line-height: 1.06; letter-spacing: -.022em;
+  color: var(--off-white); margin: 0;
+}
+.reviews__title em { font-style: italic; }
+.reviews__score-block { text-align: right; flex-shrink: 0; }
+.reviews__score {
+  font-family: var(--serif);
+  font-size: clamp(52px,7vw,80px);
+  font-weight: 400; letter-spacing: -.05em; line-height: 1;
+}
+.reviews__score-sub {
+  font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--off-white) 32%, transparent);
+  margin-top: 4px;
+}
+.reviews__grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.review {
+  background: color-mix(in srgb, var(--off-white) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--off-white) 8%, transparent);
+  padding: 36px 32px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.review__quote {
+  font-family: var(--serif); font-size: clamp(15px,1.3vw,18px);
+  line-height: 1.65; font-style: italic; font-weight: 400;
+  color: color-mix(in srgb, var(--off-white) 88%, transparent); flex: 1;
+}
+.review__foot {
+  padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--off-white) 10%, transparent);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+.review__stars { display: flex; gap: 3px; }
+.review__star { color: var(--clay); font-size: 12px; }
+.review__author {
+  font-size: 12.5px; letter-spacing: .04em;
+  color: color-mix(in srgb, var(--off-white) 40%, transparent);
+}
+.reviews__more { text-align: center; margin-top: clamp(48px,6vw,72px); }
+
+/* ═══════════════════════════════════════
+   ABOUT — Gastgeber
+════════════════════════════════════════ */
+.about {
+  background: var(--white);
+  padding: clamp(88px,12vw,160px) var(--pad);
+}
+.about__inner {
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: 6fr 4fr;
+  gap: clamp(56px,8vw,120px); align-items: center;
+}
+.about__img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+}
+.about__img-caption {
+  margin-top: 16px; font-size: 12px;
+  color: color-mix(in srgb, var(--charcoal) 40%, transparent);
+  letter-spacing: .04em; text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   CTA SECTION — "Jetzt anfragen"
+════════════════════════════════════════ */
+.cta {
+  background: var(--pine);
+  color: var(--off-white);
+  padding: clamp(96px,14vw,176px) var(--pad);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta__bg {
+  position: absolute; inset: 0;
+  opacity: .08; object-fit: cover;
+  width: 100%; height: 100%;
+}
+.cta__inner { position: relative; z-index: 1; }
+.cta__label {
+  font-size: var(--t-xs); letter-spacing: .20em; text-transform: uppercase;
+  color: var(--moss); margin-bottom: 24px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.cta__label::before, .cta__label::after { content: ''; width: 24px; height: 1px; background: currentColor; }
+.cta__title {
+  font-family: var(--serif);
+  font-size: var(--t-h1);
+  line-height: 1.04; letter-spacing: -.028em;
+  color: var(--off-white); margin: 0 auto 28px;
+  max-width: 14ch;
+}
+.cta__title em { font-style: italic; }
+.cta__body {
+  max-width: 48ch; margin: 0 auto 52px;
+  font-size: var(--t-lg); font-weight: 300; line-height: 1.7;
+  color: color-mix(in srgb, var(--off-white) 65%, transparent);
+}
+.cta__actions {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 14px;
+}
+.cta__actions a {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: var(--t-xs); letter-spacing: .13em; text-transform: uppercase;
+  padding: 16px 30px;
+  transition: background .35s var(--ease), color .35s, border-color .35s;
+}
+.cta__actions a:first-child { background: var(--clay); color: var(--white); }
+.cta__actions a:first-child:hover { background: color-mix(in srgb, var(--clay) 80%, var(--white)); }
+.cta__actions a:not(:first-child) {
+  border: 1px solid color-mix(in srgb, var(--off-white) 35%, transparent);
+  color: var(--off-white);
+}
+.cta__actions a:not(:first-child):hover {
+  background: color-mix(in srgb, var(--off-white) 10%, transparent);
+}
+.cta__actions svg { width: 13px; height: 13px; transition: transform .35s var(--ease); }
+.cta__actions a:hover svg { transform: translateX(4px); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+.footer {
+  background: var(--pine-dark);
+  color: var(--off-white);
+  padding: clamp(60px,8vw,112px) var(--pad) clamp(32px,4vw,48px);
+}
+.footer__inner { max-width: var(--maxw); margin: 0 auto; }
+.footer__top {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: clamp(32px,5vw,72px);
+  padding-bottom: clamp(40px,6vw,64px);
+  border-bottom: 1px solid color-mix(in srgb, var(--off-white) 10%, transparent);
+}
+.footer__brand-name {
+  font-family: var(--serif); font-size: 20px;
+  margin-bottom: 14px; color: var(--off-white);
+}
+.footer__brand-desc {
+  font-size: 13.5px; color: color-mix(in srgb, var(--off-white) 40%, transparent);
+  line-height: 1.72; max-width: 30ch; margin: 0 0 28px;
+}
+.footer__social { display: flex; gap: 12px; }
+.footer__social-link {
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--off-white) 16%, transparent); border-radius: 50%;
+  color: color-mix(in srgb, var(--off-white) 45%, transparent);
+  transition: background .3s, border-color .3s, color .3s;
+}
+.footer__social-link:hover { background: var(--clay); border-color: var(--clay); color: white; }
+.footer__social-link svg { width: 15px; height: 15px; }
+.footer__col-title {
+  font-size: var(--t-xs); letter-spacing: .18em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--off-white) 26%, transparent); margin-bottom: 18px;
+}
+.footer__links { display: flex; flex-direction: column; gap: 10px; }
+.footer__links a {
+  font-size: 14px; color: color-mix(in srgb, var(--off-white) 48%, transparent);
+  transition: color .2s;
+}
+.footer__links a:hover { color: var(--off-white); }
+.footer__text {
+  font-size: 13.5px; color: color-mix(in srgb, var(--off-white) 40%, transparent);
+  line-height: 1.82;
+}
+.footer__text a { color: color-mix(in srgb, var(--off-white) 58%, transparent); transition: color .2s; }
+.footer__text a:hover { color: var(--off-white); }
+.footer__bottom {
+  padding-top: 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.footer__copy { font-size: 12px; color: color-mix(in srgb, var(--off-white) 22%, transparent); letter-spacing: .04em; }
+.footer__legal { display: flex; gap: 20px; }
+.footer__legal a { font-size: 12px; color: color-mix(in srgb, var(--off-white) 22%, transparent); transition: color .2s; }
+.footer__legal a:hover { color: color-mix(in srgb, var(--off-white) 55%, transparent); }
+
+/* ═══════════════════════════════════════
+   SHARED BUTTONS
+════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; font-family: var(--sans);
+  font-size: var(--t-xs); letter-spacing: .13em; text-transform: uppercase;
+  transition: background .35s var(--ease), color .35s, border-color .35s;
+  border: 1px solid transparent;
+}
+.btn svg { width: 13px; height: 13px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(4px); }
+.btn--primary   { background: var(--clay); color: var(--white); }
+.btn--primary:hover { background: color-mix(in srgb, var(--clay) 80%, var(--pine)); }
+.btn--outline   { border-color: var(--pine); color: var(--pine); }
+.btn--outline:hover { background: var(--pine); color: var(--off-white); }
+.btn--outline-light { border-color: color-mix(in srgb, var(--off-white) 35%, transparent); color: var(--off-white); }
+.btn--outline-light:hover { background: color-mix(in srgb, var(--off-white) 10%, transparent); }
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .10s; }
+.reveal-d2 { transition-delay: .22s; }
+.reveal-d3 { transition-delay: .34s; }
+.reveal-d4 { transition-delay: .46s; }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+  .about__inner { gap: clamp(36px,5vw,64px); }
+}
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; min-height: auto; }
+  .split__img { aspect-ratio: 16/9; }
+  .split--reversed .split__img { order: 0; }
+  .split--reversed .split__text { order: 0; }
+  .about__inner { grid-template-columns: 1fr; }
+  .about__img { aspect-ratio: 16/9; }
+}
+@media (max-width: 768px) {
+  .nav__links, .nav__book { display: none; }
   .nav__burger { display: flex; }
-  .intro__grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "eyebrow" "title" "body" "facts";
-  }
-  .intro__facts { grid-template-columns: repeat(2, 1fr); }
-  .stay__grid { grid-template-columns: 1fr 1fr; }
-  .stay__grid .room:nth-child(n) { margin-top: 0; }
-  .stay__grid .room:nth-child(2) { margin-top: clamp(30px, 5vw, 60px); }
-  .region__top { grid-template-columns: 1fr; }
-  .book__panel { grid-template-columns: 1fr; }
-  .book__prices { grid-row: auto; grid-column: 1; }
-  .foot__grid { grid-template-columns: 1fr 1fr; }
+  .reviews__grid { grid-template-columns: 1fr; }
+  .reviews__head { flex-direction: column; align-items: flex-start; }
+  .reviews__score-block { text-align: left; }
+  .intro__img { display: none; }
 }
-@media (max-width: 680px) {
-  /* Slider arrows always visible on touch screens */
-  .slider__prev, .slider__next { opacity: 0.75; }
-
-  /* Hero footer: only the centered scroll indicator remains */
-  .hero__foot { justify-content: center; }
-  .hero__foot .foot__scroll { justify-content: center; }
-
-  /* Rotating mark: less vertical padding on mobile so it doesn't dominate */
-  .markband { padding-top: clamp(24px, 4vw, 40px); padding-bottom: clamp(18px, 3vw, 32px); }
-  .markband__mark { width: clamp(56px, 13vw, 80px); }
-
-  /* Facts grid: single column, each stat as a horizontal row */
-  .intro__facts {
-    grid-template-columns: 1fr;
-    padding-top: 0;
-    gap: 0;
-  }
-  .intro__facts li {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .fact__n { font-size: clamp(20px, 5.5vw, 26px); flex-shrink: 0; }
-  .fact__l { text-align: right; flex: 1; min-width: 0; }
-
-  /* Stay head: stack eyebrow above title instead of side-by-side */
-  .stay__head { grid-template-columns: 1fr; gap: 18px; }
-
-  .stay__grid { grid-template-columns: 1fr; }
-  .stay__grid .room { margin-top: 0 !important; }
-  .foot__grid { grid-template-columns: 1fr; }
-  .ritem { grid-template-columns: 60px 1fr; }
-  .ritem__meta { grid-column: 2; }
-  .nav__cta span { display: none; }
-  .nav__cta { padding: 9px 12px; }
-  .nav__logo { height: 56px; }
-  /* Don't shrink logo on mobile when scrolled */
-  .nav--scrolled .nav__logo { transform: none; }
+@media (max-width: 600px) {
+  .footer__top { grid-template-columns: 1fr; gap: 32px; }
+  .cta__actions { flex-direction: column; align-items: center; }
+  .hero__cta { flex-direction: column; align-items: flex-start; }
 }
 </style>
 </head>
 <body>
 
-<!-- ========== NAV ========== -->
-<header class="nav" id="nav">
+<!-- ── NAV ─────────────────────────────── -->
+<nav class="nav" id="nav">
   <div class="nav__inner">
-    <a class="nav__mark" href="#top" aria-label="Leos Bergwelt">
-      <img class="nav__logo" src="assets/images/logo/leos_bergwelt_logo_freigestellt.png?v=2" alt="Leos Bergwelt" />
+    <a href="index.html" class="nav__brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M2 21L8 10L12 17L17.5 8L22 21H2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+      </svg>
+      Kleinwalsertal Lodge
     </a>
     <nav class="nav__links" aria-label="Hauptnavigation">
-      <a href="zimmer.html">Die Zimmer</a>
-      <a href="region.html">Region & Aktivitäten</a>
-      <a href="anreise.html">Anreise & Lage</a>
-      <a href="ueber-uns.html">Über uns</a>
+      <a href="zimmer.html">Unterkunft</a>
+      <a href="region.html">Region</a>
+      <a href="bewertungen.html">Bewertungen</a>
+      <a href="anreise.html">Anreise</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
-    <a class="nav__cta" href="#book">
-      <span>Buchen</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <button class="nav__burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
-      <span class="burger__line"></span>
-      <span class="burger__line"></span>
-      <span class="burger__line"></span>
+    <a href="kontakt.html" class="nav__book">Anfragen</a>
+    <button class="nav__burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+      <span class="burger__bar"></span>
+      <span class="burger__bar"></span>
+      <span class="burger__bar"></span>
     </button>
   </div>
-</header>
+</nav>
 
-<!-- ========== MOBILE MENU ========== -->
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Navigation">
-  <nav class="mobile-menu__nav">
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="zimmer.html">Die Zimmer</a></div>
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="region.html">Region & Aktivitäten</a></div>
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="anreise.html">Anreise & Lage</a></div>
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="ueber-uns.html">Über uns</a></div>
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="bewertungen.html">Bewertungen</a></div>
-    <div class="mobile-menu__item"><a class="mobile-menu__link" href="kontakt.html">Kontakt</a></div>
+<!-- ── MOBILE MENU ───────────────────────── -->
+<div class="mob-menu" id="mobMenu" aria-hidden="true">
+  <nav class="mob-menu__nav">
+    <div class="mob-menu__item"><span class="mob-menu__num">01</span><a href="zimmer.html" class="mob-menu__link">Unterkunft</a></div>
+    <div class="mob-menu__item"><span class="mob-menu__num">02</span><a href="region.html" class="mob-menu__link">Region</a></div>
+    <div class="mob-menu__item"><span class="mob-menu__num">03</span><a href="bewertungen.html" class="mob-menu__link">Bewertungen</a></div>
+    <div class="mob-menu__item"><span class="mob-menu__num">04</span><a href="anreise.html" class="mob-menu__link">Anreise</a></div>
+    <div class="mob-menu__item"><span class="mob-menu__num">05</span><a href="kontakt.html" class="mob-menu__link">Kontakt</a></div>
   </nav>
-  <div class="mobile-menu__foot">
-    <a class="mobile-menu__cta" href="#book">
-      <span>Verfügbarkeit prüfen</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <span class="mobile-menu__loc">Oberstdorf, Allgäu</span>
+  <div class="mob-menu__foot">
+    <div class="mob-menu__contact">
+      <a href="tel:+436991616277">+43 699 1616 2277</a><br>
+      <a href="mailto:info@kleinwalsertallodge.com">info@kleinwalsertallodge.com</a>
+    </div>
   </div>
 </div>
 
-<main id="top">
-
-<!-- ========== HERO ========== -->
-<section class="hero" aria-label="Willkommen">
-  <div class="hero__media" data-parallax>
-    <div class="hero__img" role="img" aria-label="Allgäuer Berglandschaft bei Oberstdorf">
-      <img class="hero__photo" src="assets/images/hero/Allg%C3%A4u_Oberstdorf_Tiefenbach_Weidach_Unterkunft_Ferienwohnung_Breitachklamm_5.webp?v=2" alt="Allgäuer Berglandschaft mit Bergsee bei Oberstdorf" fetchpriority="high" />
-    </div>
+<!-- ── HERO ─────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero__bg" id="heroBg">
+    <img
+      src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-17.jpg"
+      alt="Panorama des Kleinwalsertals"
+      fetchpriority="high" width="1920" height="1080"
+    >
   </div>
 
   <div class="hero__frame">
-    <div class="hero__meta">
-      <span class="meta__dot"></span>
-      <span>47° 24′ N&nbsp;&nbsp;·&nbsp;&nbsp;10° 14′ E</span>
-      <span class="meta__sep">/</span>
-      <span>Oberstdorf, Allgäu</span>
-    </div>
-
-    <h1 class="hero__title">
-      <span class="line hero__tagline"><em>Wandern. Skifahren. Entspannen.</em></span>
-      <span class="line">LEOS BERGWELT</span>
+    <div class="hero__eyebrow">Baad · Mittelberg · 1.200 m ü. M.</div>
+    <h1 class="hero__headline">
+      <span class="hero__headline-static">Dein Zuhause,</span>
+      <span class="hero__headline-variants" id="heroVariants">
+        <span class="hero__variant active">Im Kleinwalsertal.</span>
+        <span class="hero__variant">Unter den Gipfeln.</span>
+        <span class="hero__variant">Neben der Skipiste.</span>
+        <span class="hero__variant">Bei Leonie &amp; Marius.</span>
+      </span>
     </h1>
-
-    <div class="hero__sub">
-      <p>3 liebevoll gestaltete Zimmer als perfekter Ausgangspunkt für deine Abenteuer in den Bergen.</p>
-    </div>
-
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="#book">
-        <span>Aufenthalt planen</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="hero__sub">8 moderne Ferienwohnungen im Herzen des Kleinwalsertals — Ihr Rückzugsort zwischen Gipfeln, frischer Luft und echter Stille.</p>
+    <div class="hero__cta">
+      <a href="zimmer.html">
+        Wohnungen entdecken
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
-      <a class="btn btn--ghost" href="#stay">
-        <span>Das Haus entdecken</span>
+      <a href="kontakt.html">
+        Verfügbarkeit anfragen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
     </div>
   </div>
 
-  <div class="hero__foot">
-    <div class="foot__col foot__scroll">
-      <span class="foot__line"></span>
-      <span>weiter lesen</span>
-    </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="hero__scroll-line"></div>
+    <span>Scrollen</span>
   </div>
 </section>
 
-<!-- ========== ROTATING MARK ========== -->
-<section class="markband" aria-hidden="true">
-  <div class="markband__line"></div>
-  <img class="markband__mark" id="markRotator" src="assets/images/logo/leos_bergwelt_scrolling_symbol_neu.png?v=2" alt="" />
-  <div class="markband__line"></div>
-</section>
-
-<!-- ========== INTRO / VALUES ========== -->
-<section class="intro reveal" aria-labelledby="intro-h">
-  <div class="intro__grid">
-    <div class="intro__eyebrow">
-      <span class="eyebrow__num">01</span>
-      <span class="eyebrow__label">Ein Ort zum Wohlfühlen</span>
-    </div>
-    <h2 id="intro-h" class="intro__title">
-      Ein Ort, <em>an dem man ankommt.</em> Und für ein paar Tage einfach <em>nichts muss.</em>
+<!-- ── INTRO ────────────────────────────── -->
+<section class="intro" id="intro">
+  <div class="intro__inner" id="introInner">
+    <div class="intro__label reveal">Kleinwalsertal Lodge</div>
+    <h2 class="intro__heading reveal">
+      <span class="word-link">Erlebe</span> <span class="word-link">das</span> <span class="word-link"><em>Kleinwalsertal.</em></span>
     </h2>
-    <div class="intro__body">
-      <p>Ideal für Wanderer, Skifahrer &amp; Naturfans! In Tiefenbach bei Oberstdorf vermieten wir eine komplette Etage mit 3 gemütlichen Doppelzimmern – perfekt für Freunde oder Paare. Jedes Zimmer hat ein komfortables Doppelbett.</p>
+    <div class="intro__body reveal reveal-d1">
+      <p>Die Lodge liegt im beschaulichen Baad am südlichsten Ende des Kleinwalsertals — einem der schönsten Täler der gesamten Alpen. In unserem sorgfältig renovierten Haus erwarten dich 8 moderne Ferienwohnungen, die Gemütlichkeit mit zeitgemäßem Komfort verbinden.</p>
+      <p>Ob du im Winter die Pisten des Fellhorns und Ifens hinuntergleitest oder im Sommer die unzähligen Wanderwege und Bikestrecken erkundest — hier hast du die perfekte Ausgangsposition für unvergessliche Bergerlebnisse.</p>
     </div>
-    <ul class="intro__facts">
-      <li>
-        <span class="fact__n">3 Doppelzimmer</span>
-        <span class="fact__l">Gemütlich &amp; modern</span>
-      </li>
-      <li>
-        <span class="fact__n">Küche &amp; Bad</span>
-        <span class="fact__l">Gemeinschaftlich genutzt</span>
-      </li>
-      <li>
-        <span class="fact__n">8 Min.</span>
-        <span class="fact__l">nach Oberstdorf mit Auto</span>
-      </li>
-      <li>
-        <span class="fact__n">4 Min.</span>
-        <span class="fact__l">zur Bushaltestelle zu Fuß</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ========== ROOMS TEASER ========== -->
-<section class="stay reveal" id="stay" aria-labelledby="stay-h">
-  <div class="stay__head">
-    <div class="eyebrow">
-      <span class="eyebrow__num">02</span>
-      <span class="eyebrow__label">Die Zimmer</span>
-    </div>
-    <h2 id="stay-h" class="stay__title">Drei Zimmer. <em>Drei Möglichkeiten anzukommen.</em></h2>
-  </div>
-
-  <div class="stay__grid">
-    <article class="room reveal">
-      <div class="room__media">
-        <div class="room__slider" data-slider>
-          <div class="room__slide is-active"><img src="assets/images/rooms_slideshows/slideshow_enzian/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_enzian_1.webp" alt="Zimmer Enzian — Ansicht 1" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_enzian/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_enzian_2.webp" alt="Zimmer Enzian — Ansicht 2" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_enzian/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_enzian_3.webp" alt="Zimmer Enzian — Ansicht 3" loading="lazy" decoding="async" /></div>
-          <button class="slider__prev" aria-label="Vorheriges Bild">&#8249;</button>
-          <button class="slider__next" aria-label="Nächstes Bild">&#8250;</button>
-          <div class="slider__dots">
-            <button class="slider__dot is-active" aria-label="Bild 1"></button>
-            <button class="slider__dot" aria-label="Bild 2"></button>
-            <button class="slider__dot" aria-label="Bild 3"></button>
-          </div>
-        </div>
-      </div>
-      <div class="room__meta">
-        <span class="room__idx">Nr. I</span>
-        <h3 class="room__name">ENZIAN</h3>
-        <p class="room__desc">Preislich am attraktivsten — ohne auf Komfort und Stil zu verzichten.</p>
-        <div class="room__line">
-          <span>14 m²</span><span>·</span><span>2 Gäste</span><span>·</span><span>BESTSELLER</span>
-        </div>
-        <p class="room__price">ab <span>53 €</span> / Nacht</p>
-      </div>
-    </article>
-
-    <article class="room reveal">
-      <div class="room__media">
-        <div class="room__slider" data-slider>
-          <div class="room__slide is-active"><img src="assets/images/rooms_slideshows/slideshow_zitronenfalter/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_zitronenfalter_1.webp" alt="Zimmer Zitronenfalter — Ansicht 1" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_zitronenfalter/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_zitronenfalter_2.webp" alt="Zimmer Zitronenfalter — Ansicht 2" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_zitronenfalter/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_zitronenfalter_3.webp" alt="Zimmer Zitronenfalter — Ansicht 3" loading="lazy" decoding="async" /></div>
-          <button class="slider__prev" aria-label="Vorheriges Bild">&#8249;</button>
-          <button class="slider__next" aria-label="Nächstes Bild">&#8250;</button>
-          <div class="slider__dots">
-            <button class="slider__dot is-active" aria-label="Bild 1"></button>
-            <button class="slider__dot" aria-label="Bild 2"></button>
-            <button class="slider__dot" aria-label="Bild 3"></button>
-          </div>
-        </div>
-      </div>
-      <div class="room__meta">
-        <span class="room__idx">Nr. II</span>
-        <h3 class="room__name">ZITRONENFALTER</h3>
-        <p class="room__desc">Stilvolles Zimmer mit Zugang zum Balkon und Blick auf die Berge.</p>
-        <div class="room__line">
-          <span>16 m²</span><span>·</span><span>2 Gäste</span><span>·</span><span>BALKON</span>
-        </div>
-        <p class="room__price">ab <span>62 €</span> / Nacht</p>
-      </div>
-    </article>
-
-    <article class="room reveal">
-      <div class="room__media">
-        <div class="room__slider" data-slider>
-          <div class="room__slide is-active"><img src="assets/images/rooms_slideshows/slideshow_steinbock/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_steinbock_1.webp" alt="Zimmer Steinbock — Ansicht 1" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_steinbock/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_steinbock_2.webp" alt="Zimmer Steinbock — Ansicht 2" loading="lazy" decoding="async" /></div>
-          <div class="room__slide"><img src="assets/images/rooms_slideshows/slideshow_steinbock/leos_bergwelt_ferienwohnung_oberstdorf_tiefenbach_slider_steinbock_3.webp" alt="Zimmer Steinbock — Ansicht 3" loading="lazy" decoding="async" /></div>
-          <button class="slider__prev" aria-label="Vorheriges Bild">&#8249;</button>
-          <button class="slider__next" aria-label="Nächstes Bild">&#8250;</button>
-          <div class="slider__dots">
-            <button class="slider__dot is-active" aria-label="Bild 1"></button>
-            <button class="slider__dot" aria-label="Bild 2"></button>
-            <button class="slider__dot" aria-label="Bild 3"></button>
-          </div>
-        </div>
-      </div>
-      <div class="room__meta">
-        <span class="room__idx">Nr. III</span>
-        <h3 class="room__name">STEINBOCK</h3>
-        <p class="room__desc">Gemütliches Zimmer mit Balkonzugang und schönem Bergblick.</p>
-        <div class="room__line">
-          <span>16 m²</span><span>·</span><span>2 Gäste</span><span>·</span><span>BALKON</span>
-        </div>
-        <p class="room__price">ab <span>62 €</span> / Nacht</p>
-      </div>
-    </article>
-  </div>
-
-  <div class="stay__foot">
-    <a class="link-arrow" href="zimmer.html">Zur Zimmerübersicht
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</section>
-
-<!-- ========== REVIEWS ========== -->
-<section class="reviews reveal" id="bewertungen" aria-labelledby="reviews-h">
-  <div class="reviews__inner">
-    <div class="eyebrow" style="margin-bottom: clamp(28px, 3vw, 40px);">
-      <span class="eyebrow__num">03</span>
-      <span class="eyebrow__label">Was Gäste sagen</span>
-    </div>
-    <div class="reviews__head">
-      <blockquote class="reviews__hero" id="reviews-h">
-        Wir haben uns bei Leonie und Marius <em>total wohl gefühlt.</em> Die Unterkunft war sehr sauber, die Küche top ausgestattet und das Zimmer super gemütlich. Die Gegend ist sehr ruhig und vor allem traumhaft schön mit der Breitach quasi direkt vor der Tür.
-        <cite class="reviews__hero-cite">— Cosima · März 2026</cite>
-      </blockquote>
-      <div class="reviews__agg" aria-label="Bewertungs-Aggregat">
-        <span class="reviews__agg-rating">4,84</span>
-        <span class="reviews__agg-stars" aria-hidden="true">★ ★ ★ ★ ★</span>
-        <span class="reviews__agg-meta">
-          <span><strong>76</strong> Bewertungen</span>
-          <span>Superhost seit Mai 2025</span>
-        </span>
-      </div>
-    </div>
-
-    <div class="reviews__grid">
-      <div class="reviews__track">
-        <figure class="review">
-          <p class="review__text">Die Unterkunft war wie im Inserat beschrieben. Ich habe mich sehr wohl gefühlt. Supertoll, der Kaffeeautomat inklusive Kaffeebohnen! Auch die gemeinsame Nutzung von Küche und Bad war überhaupt kein Problem.</p>
-          <figcaption class="review__cite">Rita · Februar 2026</figcaption>
-        </figure>
-        <figure class="review">
-          <p class="review__text">Wir hatten eine sehr tolle Zeit und haben uns sehr wohl gefühlt. Perfekte Lage für Wanderungen und Ausflüge in und um Oberstdorf.</p>
-          <figcaption class="review__cite">Anna-Lena · Oktober 2025</figcaption>
-        </figure>
-        <figure class="review">
-          <p class="review__text">Schönes Zimmer, gemütliches Bett, Küche mit allem was man braucht, gute Busanbindung und schnelle Rückmeldung der beiden sobald man Fragen hatte. Ich bin rundum zufrieden und kann die Unterkunft nur empfehlen.</p>
-          <figcaption class="review__cite">Jana · Oktober 2025</figcaption>
-        </figure>
-      </div>
-      <div class="reviews__controls" aria-hidden="true">
-        <button class="reviews__arrow reviews__arrow--prev" disabled aria-label="Vorherige Bewertung">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        </button>
-        <div class="reviews__dots">
-          <button class="reviews__dot active" data-idx="0" aria-label="Bewertung 1"></button>
-          <button class="reviews__dot" data-idx="1" aria-label="Bewertung 2"></button>
-          <button class="reviews__dot" data-idx="2" aria-label="Bewertung 3"></button>
-        </div>
-        <button class="reviews__arrow reviews__arrow--next" aria-label="Nächste Bewertung">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="reviews__foot">
-      <span class="reviews__source">Bewertungen aus dem öffentlichen Airbnb-Gastebuch</span>
-      <a class="link-arrow" href="https://www.airbnb.de/users/profile/1470721123293710702" target="_blank" rel="noopener">
-        Alle 76 Bewertungen auf Airbnb lesen
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="intro__actions reveal reveal-d2">
+      <a href="zimmer.html" class="btn btn--primary">
+        Unsere Wohnungen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
+      <a href="kontakt.html" class="btn btn--outline">Anfragen</a>
+    </div>
+    <div class="intro__stats">
+      <div class="reveal">
+        <div class="intro__stat-num">8</div>
+        <div class="intro__stat-label">Ferienwohnungen</div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="intro__stat-num">1.200 m</div>
+        <div class="intro__stat-label">Seehöhe · Baad</div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="intro__stat-num">5 min</div>
+        <div class="intro__stat-label">bis zur Skipiste</div>
+      </div>
+      <div class="reveal reveal-d3">
+        <div class="intro__stat-num">4,9</div>
+        <div class="intro__stat-label">Sterne · Airbnb</div>
+      </div>
+    </div>
+
+    <!-- Floating images (hover-reveal) -->
+    <div class="intro__img intro__img--1">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-9.jpg" alt="Skifahren im Kleinwalsertal" loading="lazy">
+    </div>
+    <div class="intro__img intro__img--2">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-2.jpg" alt="Tandemparagliding" loading="lazy">
+    </div>
+    <div class="intro__img intro__img--3">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-appartement-4p-1.jpg" alt="Ferienwohnung Steinbock" loading="lazy">
+    </div>
+    <div class="intro__img intro__img--4">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-3.jpg" alt="Mountain Biking" loading="lazy">
     </div>
   </div>
 </section>
 
-<!-- ========== REGION ========== -->
-<section class="region reveal" id="region" aria-labelledby="region-h">
-  <div class="region__top">
-    <div class="eyebrow eyebrow--light">
-      <span class="eyebrow__num">04</span>
-      <span class="eyebrow__label">Die Region</span>
-    </div>
-    <h2 id="region-h" class="region__title">
-      Das Allgäu <em>erzählt leise.</em> Man muss nur den Motor ausmachen.
+<!-- ── SLIDER ────────────────────────────── -->
+<section class="slider-section">
+  <div class="slider-section__header reveal">
+    <h2 class="slider-section__title">
+      Entdecke,<br><em>was dich erwartet.</em>
     </h2>
-  </div>
-
-  <div class="region__big">
-    <div class="region__media">
-      <img src="assets/images/hero/Oberstdorf_Allg%C3%A4u_Oberallg%C3%A4u_Ortsteile_Sommer_Wandern.jpg" alt="Oberstdorf im Sommer — Blick über die Allgäuer Alpen" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    <div class="slider-section__nav">
+      <button class="slider-nav-btn" id="sliderPrev" aria-label="Zurück">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 4l-6 6 6 6"/></svg>
+      </button>
+      <button class="slider-nav-btn" id="sliderNext" aria-label="Weiter">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4l6 6-6 6"/></svg>
+      </button>
     </div>
   </div>
 
-  <div class="region__list">
-    <div class="ritem reveal">
-      <span class="ritem__num">· 01</span>
-      <div>
-        <h3>Nebelhorn bei Sonnenaufgang</h3>
-        <p>Mit der ersten Seilbahn nach oben, bevor der Tag die Ruhe schluckt. 22 Minuten von der Haustür.</p>
-      </div>
-      <span class="ritem__meta">3&nbsp;Std.</span>
-    </div>
-    <div class="ritem reveal">
-      <span class="ritem__num">· 02</span>
-      <div>
-        <h3>Breitachklamm</h3>
-        <p>Eine Schlucht, die das Wasser in hundert Jahren gegraben hat. Im Winter gefriert sie zur Kathedrale.</p>
-      </div>
-      <span class="ritem__meta">ganzjährig</span>
-    </div>
-    <div class="ritem reveal">
-      <span class="ritem__num">· 03</span>
-      <div>
-        <h3>Abendessen im Jägerhof</h3>
-        <p>Zwei Kilometer talwärts. Holzofen, Wild aus den eigenen Revieren, ein Wirt, der selten lächelt — aber wenn, dann ehrlich.</p>
-      </div>
-      <span class="ritem__meta">n. Vereinbarung</span>
-    </div>
-    <div class="ritem reveal">
-      <span class="ritem__num">· 04</span>
-      <div>
-        <h3>Der Hausberg zu Fuß</h3>
-        <p>Ein Pfad beginnt direkt hinter der Scheune. Drei Lichtungen, ein Bach, und oben ein Kreuz, das seit 1912 steht.</p>
-      </div>
-      <span class="ritem__meta">90&nbsp;Min.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ========== QUOTE / ATMOSPHERE ========== -->
-<section class="quote reveal">
-  <figure>
-    <blockquote>
-      <p>„Ein Ort, an dem man <span class="q-em">zur Ruhe kommt.</span> Und sich wieder auf <span class="q-em">das Wesentliche</span> besinnt."</p>
-    </blockquote>
-    <figcaption>— aus dem Gästebuch, Eintrag vom 14. März</figcaption>
-  </figure>
-</section>
-
-<!-- ========== BOOKING CTA ========== -->
-<section class="book reveal" id="book" aria-labelledby="book-h">
-  <div class="book__media" aria-hidden="true">
-    <img src="assets/images/from_outside/IMG_9751.webp" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" />
-  </div>
-  <div class="book__panel">
-    <div class="book__copy">
-      <div class="eyebrow eyebrow--light">
-        <span class="eyebrow__num">05</span>
-        <span class="eyebrow__label">Preise &amp; Buchung</span>
-      </div>
-      <h2 id="book-h" class="book__title">
-        Direkt buchen.<br/><em>Ohne Aufschlag.</em>
-      </h2>
-      <p class="book__sub">Hier buchst du direkt beim Gastgeber — ohne Booking.com- oder Airbnb-Gebühren. Die günstigsten Preise, die du für dieses Haus findest.</p>
-      <div class="book__cta">
-        <a class="btn btn--primary" href="https://www.oberstdorf.de/partner/leonie-pinn.html" target="_blank" rel="noopener">
-          <span>Verfügbarkeit prüfen</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="slider-track" id="sliderTrack">
+    <div class="slider-item active">
+      <img class="slider-item__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-loft-4.jpg" alt="Loft 4 — KWT Lodge" loading="lazy">
+      <div class="slider-item__overlay"></div>
+      <div class="slider-item__content">
+        <div class="slider-item__num">01</div>
+        <h3 class="slider-item__title">Loft 4</h3>
+        <p class="slider-item__desc">85 m² · 2 Schlafzimmer · Kochinsel · für 4–5 Personen. Luxuriös renoviert, mit dem Charme des alten Hauses.</p>
+        <a href="https://www.kleinwalsertallodge.com/unterkunft" class="slider-item__link">
+          Zur Unterkunft
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
       </div>
     </div>
 
-    <div class="book__prices">
-      <div class="prices__table">
-        <span class="prices__col-head"></span>
-        <span class="prices__col-head">Nebensaison</span>
-        <span class="prices__col-head">Hauptsaison</span>
-
-        <span class="prices__room">Nr. I – Enzian</span>
-        <span class="prices__val">53 €</span>
-        <span class="prices__val">59 €</span>
-
-        <span class="prices__room">Nr. II – Zitronenfalter</span>
-        <span class="prices__val">62 €</span>
-        <span class="prices__val">68 €</span>
-
-        <span class="prices__room">Nr. III – Steinbock</span>
-        <span class="prices__val">62 €</span>
-        <span class="prices__val">68 €</span>
-
-        <span class="prices__unit"></span>
-        <span class="prices__unit">/ Nacht</span>
-        <span class="prices__unit">/ Nacht</span>
+    <div class="slider-item">
+      <img class="slider-item__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-chalet-6.jpg" alt="Chalet 6 — KWT Lodge" loading="lazy">
+      <div class="slider-item__overlay"></div>
+      <div class="slider-item__content">
+        <div class="slider-item__num">02</div>
+        <h3 class="slider-item__title">Chalet 6</h3>
+        <p class="slider-item__desc">100 m² · 3 Schlafzimmer · Kamin · Terrasse · für 6–9 Personen. Alpiner Charme und luxuriöse Gemütlichkeit.</p>
+        <a href="https://www.kleinwalsertallodge.com/unterkunft" class="slider-item__link">
+          Zur Unterkunft
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
       </div>
+    </div>
 
-      <div class="prices__seasons">
-        <div>
-          <span class="prices__shead">Nebensaison</span>
-          <span>4. Jan – 12. Jun · 21. Sep – 24. Dez</span>
-        </div>
-        <div>
-          <span class="prices__shead">Hauptsaison</span>
-          <span>25. Dez – 3. Jan · 13. Jun – 20. Sep</span>
-        </div>
+    <div class="slider-item">
+      <img class="slider-item__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-boutique-2.jpg" alt="Boutique 2 — KWT Lodge" loading="lazy">
+      <div class="slider-item__overlay"></div>
+      <div class="slider-item__content">
+        <div class="slider-item__num">03</div>
+        <h3 class="slider-item__title">Boutique 2</h3>
+        <p class="slider-item__desc">50 m² · 1 Schlafzimmer · Balkon · für 2–4 Personen. Bergidylle und luxuriöses Design in einer Wohnung.</p>
+        <a href="https://www.kleinwalsertallodge.com/unterkunft" class="slider-item__link">
+          Zur Unterkunft
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
       </div>
+    </div>
 
-      <div class="prices__fees">
-        <span>20 € Reinigungsgebühr (einmalig)</span>
-        <span>4,15 € Kurtaxe / Person / Nacht</span>
-        <span>−20 % Rabatt ab 7 Nächten · −30 % ab 28 Nächten</span>
+    <div class="slider-item">
+      <img class="slider-item__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-boho-2.jpg" alt="Boho 2 — KWT Lodge" loading="lazy">
+      <div class="slider-item__overlay"></div>
+      <div class="slider-item__content">
+        <div class="slider-item__num">04</div>
+        <h3 class="slider-item__title">Boho 2</h3>
+        <p class="slider-item__desc">45 m² · 1 Schlafzimmer · Ost- &amp; Nordbalkon · für 2–4 Personen. Boho trifft auf Alpin — hell, natürlich, ruhig.</p>
+        <a href="https://www.kleinwalsertallodge.com/unterkunft" class="slider-item__link">
+          Zur Unterkunft
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FOOTER ========== -->
-<footer class="foot" id="contact">
-  <div class="foot__grid">
-    <div class="foot__brand">
-      <img class="foot__logo" src="assets/images/logo/leos_bergwelt_logo_freigestellt.png?v=2" alt="Leos Bergwelt" />
-      <p class="foot__tag"><em>Leos Bergwelt.</em> Entspannte Urlaubstage in den Bergen um Oberstdorf. Drei liebevoll gestaltete Zimmer für deinen perfekten Urlaub in Tiefenbach bei Oberstdorf.</p>
-    </div>
-
-    <div class="foot__col-nav">
-      <span class="foot__h">Entdecken</span>
-      <a href="zimmer.html">Die Zimmer</a>
-      <a href="region.html">Region &amp; Aktivitäten</a>
-      <a href="anreise.html">Anreise &amp; Lage</a>
-      <a href="faq.html">FAQ</a>
-    </div>
-
-    <div class="foot__col-nav">
-      <span class="foot__h">Leos Bergwelt</span>
-      <a href="ueber-uns.html">Über uns</a>
-      <a href="bewertungen.html">Bewertungen</a>
-      <a href="kontakt.html">Kontakt</a>
-    </div>
-
-    <div class="foot__col-nav">
-      <span class="foot__h">Adresse</span>
-      <span style="color:var(--ink-soft);font-size:14px;line-height:1.65;">Im Weidach 22<br>87561 Oberstdorf/Tiefenbach<br>Deutschland</span>
+<!-- ── WINTER 2-COL ──────────────────────── -->
+<section class="split" id="winter">
+  <div class="split__img reveal">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-9.jpg" alt="Skifahren im Kleinwalsertal" loading="lazy">
+  </div>
+  <div class="split__text split--dark" style="background:var(--pine); color:var(--off-white)">
+    <div class="reveal">
+      <div class="split__label" style="color:var(--moss)">Winterurlaub</div>
+      <h2 class="split__title">Powder,<br><em>Pisten,</em><br>Panorama.</h2>
+      <p class="split__body">Das Kleinwalsertal ist eines der beliebtesten Skigebiete der Alpen — und von der Lodge aus bist du in wenigen Minuten auf der Piste. Der Skibus hält 100 m von uns entfernt.</p>
+      <ul class="split__list">
+        <li>Skibus direkt vor der Lodge, alle 10 Minuten</li>
+        <li>Skigebiet Fellhorn &amp; Ifen — 5 Minuten</li>
+        <li>Über 80 km bestens präparierte Pisten</li>
+        <li>Rodeln, Schneeschuhwandern, Langlauf</li>
+      </ul>
+      <div class="split__actions">
+        <a href="region.html" class="btn btn--primary">
+          Winterurlaub entdecken
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="foot__base">
-    <span>© 2026 Leos Bergwelt</span>
-    <span class="foot__dot">·</span>
-    <span>Gebaut in den Bergen.</span>
-    <span class="foot__spacer"></span>
-    <a href="#">Impressum</a>
-    <a href="#">Datenschutz</a>
+<!-- ── SOMMER 2-COL ──────────────────────── -->
+<section class="split split--reversed" id="sommer">
+  <div class="split__img reveal">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-8.jpg" alt="Wandern im Sommer" loading="lazy">
+  </div>
+  <div class="split__text" style="background:var(--off-white)">
+    <div class="reveal">
+      <div class="split__label">Sommerurlaub</div>
+      <h2 class="split__title" style="color:var(--pine)">Gipfel,<br><em>Wege,</em><br>Weite.</h2>
+      <p class="split__body" style="color:color-mix(in srgb, var(--charcoal) 68%, transparent)">Im Sommer erwacht das Kleinwalsertal in voller Pracht. Hunderte Kilometer Wander- und Bikewege, atemberaubende Aussichten und Aktivitäten für jeden Geschmack.</p>
+      <ul class="split__list" style="--dot-color:var(--clay)">
+        <li style="color:color-mix(in srgb,var(--charcoal) 72%,transparent)">Weitläufiges Wanderwegenetz direkt vor der Tür</li>
+        <li style="color:color-mix(in srgb,var(--charcoal) 72%,transparent)">Mountain Biking &amp; E-Bike-Touren</li>
+        <li style="color:color-mix(in srgb,var(--charcoal) 72%,transparent)">Tandemparagliding mit Hoch Hinaus</li>
+        <li style="color:color-mix(in srgb,var(--charcoal) 72%,transparent)">Breitachklamm — eine der tiefsten Schluchten Europas</li>
+      </ul>
+      <div class="split__actions">
+        <a href="region.html" class="btn btn--primary">
+          Sommeraktivitäten
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ────────────────────────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <!-- Duplicated for seamless loop -->
+    <div class="marquee__item">
+      <span class="marquee__text">Kleinwalsertal</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">1.200 Meter</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Baad · Tiefenbach</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Ski &amp; Wandern</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Naturparadies</span>
+      <span class="marquee__dot"></span>
+    </div>
+    <div class="marquee__item" aria-hidden="true">
+      <span class="marquee__text">Kleinwalsertal</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">1.200 Meter</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Baad · Tiefenbach</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Ski &amp; Wandern</span>
+      <span class="marquee__dot"></span>
+      <span class="marquee__text">Naturparadies</span>
+      <span class="marquee__dot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── GASTGEBER 2-COL ──────────────────── -->
+<section class="split" id="gastgeber">
+  <div class="split__img reveal">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-home3.jpg" alt="Die KWT Lodge — Ihr Zuhause im Kleinwalsertal" loading="lazy">
+  </div>
+  <div class="split__text" style="background:var(--white)">
+    <div class="reveal">
+      <div class="split__label">Ihre Gastgeber</div>
+      <h2 class="split__title" style="color:var(--pine)">Wir freuen uns,<br><em>euch willkommen</em><br>zu heißen.</h2>
+      <p class="split__body" style="color:color-mix(in srgb,var(--charcoal) 68%,transparent)">Die Kleinwalsertal Lodge ist unser Herzensprojekt. Als Gastgeber kennen wir das Kleinwalsertal in- und auswendig — und teilen unsere Lieblingstipps, Wanderrouten und Geheimtipps gerne mit euch.</p>
+      <p class="split__body" style="color:color-mix(in srgb,var(--charcoal) 68%,transparent); margin-top:-8px">Fragt einfach. Wir sind für euch da.</p>
+      <div class="split__actions" style="margin-top:8px">
+        <a href="tel:+436991616277" class="btn btn--primary">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3a1 1 0 011-1h2.5a.5.5 0 01.5.4l.8 4a.5.5 0 01-.3.55l-1.7.85a11 11 0 005.1 5.1l.85-1.7a.5.5 0 01.55-.3l4 .8a.5.5 0 01.4.5V13a1 1 0 01-1 1C5.7 14 2 9.5 2.5 3z"/></svg>
+          +43 699 1616 2277
+        </a>
+        <a href="kontakt.html" class="btn btn--outline">Schreib uns</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ────────────────────────────── -->
+<section class="reviews" id="bewertungen">
+  <div class="reviews__inner">
+    <div class="reviews__head reveal">
+      <div>
+        <div class="reviews__label">Gästestimmen</div>
+        <h2 class="reviews__title">Was unsere <em>Gäste sagen.</em></h2>
+      </div>
+      <div class="reviews__score-block">
+        <div class="reviews__score">4,9</div>
+        <div class="reviews__score-sub">von 5 · Airbnb &amp; Google</div>
+      </div>
+    </div>
+
+    <div class="reviews__grid">
+      <div class="review reveal">
+        <p class="review__quote">Eine absolute Wohlfühloase! Die Wohnung ist wunderschön eingerichtet, sauber und mit allem ausgestattet, was man braucht. Die Lage ist traumhaft. Wir kommen definitiv wieder.</p>
+        <div class="review__foot">
+          <div class="review__stars"><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span></div>
+          <span class="review__author">Familie Mayer, München</span>
+        </div>
+      </div>
+      <div class="review reveal reveal-d1">
+        <p class="review__quote">Traumhafte Lage direkt im Kleinwalsertal. In 5 Minuten auf der Piste — perfekt für unseren Skiurlaub. Die Gastgeber sind unglaublich hilfsbereit und freundlich.</p>
+        <div class="review__foot">
+          <div class="review__stars"><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span></div>
+          <span class="review__author">Markus &amp; Sabine, Frankfurt</span>
+        </div>
+      </div>
+      <div class="review reveal reveal-d2">
+        <p class="review__quote">Wir waren im Sommer zum Wandern da — die Lodge ist der perfekte Ausgangspunkt. Ruhig, gemütlich, wunderschöne Aussicht. Sehr zu empfehlen für alle, die echte Bergnatur suchen.</p>
+        <div class="review__foot">
+          <div class="review__stars"><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span><span class="review__star">★</span></div>
+          <span class="review__author">Julia K., Stuttgart</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews__more reveal">
+      <a href="bewertungen.html" class="btn btn--outline-light">
+        Alle Bewertungen lesen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT / LAGE 2-COL ─────────────────── -->
+<section class="split split--reversed" id="lage">
+  <div class="split__img reveal">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-contact.jpg" alt="Außenansicht der Lodge" loading="lazy">
+  </div>
+  <div class="split__text" style="background:var(--off-white)">
+    <div class="reveal">
+      <div class="split__label">Lage &amp; Anreise</div>
+      <h2 class="split__title" style="color:var(--pine)">Am Ende des Tals —<br><em>im Herzen</em><br>der Alpen.</h2>
+      <p class="split__body" style="color:color-mix(in srgb,var(--charcoal) 68%,transparent)">Baad liegt am südlichsten Punkt des Kleinwalsertals — ruhig, ursprünglich, und doch mit allem Komfort erreichbar.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-bottom:36px">
+        <div>
+          <div style="font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--charcoal) 40%,transparent);margin-bottom:5px">Adresse</div>
+          <div style="font-size:14.5px;color:var(--charcoal)">Baad 18, 6993 Mittelberg</div>
+        </div>
+        <div>
+          <div style="font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--charcoal) 40%,transparent);margin-bottom:5px">Höhe</div>
+          <div style="font-size:14.5px;color:var(--charcoal)">1.200 m ü. M.</div>
+        </div>
+        <div>
+          <div style="font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--charcoal) 40%,transparent);margin-bottom:5px">Oberstdorf</div>
+          <div style="font-size:14.5px;color:var(--charcoal)">22 km · 25 Minuten</div>
+        </div>
+        <div>
+          <div style="font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--charcoal) 40%,transparent);margin-bottom:5px">Parken</div>
+          <div style="font-size:14.5px;color:var(--charcoal)">Direkt am Haus, kostenlos</div>
+        </div>
+      </div>
+      <div class="split__actions">
+        <a href="anreise.html" class="btn btn--primary">
+          Anreise planen
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────── -->
+<section class="cta">
+  <img class="cta__bg" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-24.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="cta__inner">
+    <div class="cta__label reveal">Jetzt anfragen</div>
+    <h2 class="cta__title reveal">
+      Dein nächster <em>Bergurlaub</em> wartet.
+    </h2>
+    <p class="cta__body reveal">Schreib uns — wir antworten schnell und helfen dir, die perfekte Wohnung für deinen Aufenthalt zu finden.</p>
+    <div class="cta__actions reveal">
+      <a href="kontakt.html">
+        Verfügbarkeit anfragen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="zimmer.html">
+        Wohnungen ansehen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="tel:+436991616277">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3a1 1 0 011-1h2.5a.5.5 0 01.5.4l.8 4a.5.5 0 01-.3.55l-1.7.85a11 11 0 005.1 5.1l.85-1.7a.5.5 0 01.55-.3l4 .8a.5.5 0 01.4.5V13a1 1 0 01-1 1C5.7 14 2 9.5 2.5 3z"/></svg>
+        Anrufen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Kleinwalsertal Lodge</div>
+        <p class="footer__brand-desc">8 moderne Ferienwohnungen im Herzen des Kleinwalsertals — dein alpiner Rückzugsort in Baad, Mittelberg, Österreich.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/kwtlodge" class="footer__social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/KWTLodge" class="footer__social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Navigation</div>
+        <nav class="footer__links">
+          <a href="zimmer.html">Unterkunft</a>
+          <a href="region.html">Kleinwalsertal</a>
+          <a href="bewertungen.html">Bewertungen</a>
+          <a href="anreise.html">Anreise</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer__col-title">Kontakt</div>
+        <div class="footer__text">
+          Baad 18<br>6993 Mittelberg<br>Österreich<br><br>
+          <a href="tel:+436991616277">+43 699 1616 2277</a><br>
+          <a href="mailto:info@kleinwalsertallodge.com">info@kleinwalsertallodge.com</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Check-in &amp; Check-out</div>
+        <div class="footer__text">
+          Ganzjährig geöffnet<br><br>
+          Check-in: ab 15:00 Uhr<br>
+          Check-out: bis 11:00 Uhr<br><br>
+          Hausregeln auf Anfrage
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">© 2025 Kleinwalsertal Lodge · Baad, Mittelberg · Österreich</div>
+      <div class="footer__legal">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
   </div>
 </footer>
 
-</main>
-
 <script>
-const nav = document.getElementById('nav');
+(function () {
+  'use strict';
 
-// Nav scroll state
-const onScroll = () => {
-  if (window.scrollY > 40) nav.classList.add('nav--scrolled');
-  else nav.classList.remove('nav--scrolled');
+  /* ── NAV scroll ── */
+  const nav = document.getElementById('nav');
+  const checkScroll = () => nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', checkScroll, { passive: true });
+  checkScroll();
 
-  // Hero subtle parallax
-  const media = document.querySelector('.hero__media');
-  if (media && window.scrollY < window.innerHeight) {
-    const y = window.scrollY * 0.25;
-    media.style.transform = `translate3d(0, ${y}px, 0) scale(${1 + window.scrollY * 0.00015})`;
+  /* ── Mobile menu ── */
+  const burger = document.getElementById('burger');
+  const mobMenu = document.getElementById('mobMenu');
+  const toggleMenu = (open) => {
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    mobMenu.classList.toggle('is-open', open);
+    mobMenu.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggleMenu(!burger.classList.contains('is-open')));
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+
+  /* ── Hero parallax ── */
+  const heroBg = document.getElementById('heroBg');
+  if (heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.6) heroBg.style.transform = `translateY(${y * 0.26}px)`;
+    }, { passive: true });
   }
-};
 
-// Rotating mark — rAF-smoothed, eased follow
-const markRotator = document.getElementById('markRotator');
-let markTargetRot = 0;
-let markCurrentRot = 0;
-let markRAF = null;
-
-const tickMark = () => {
-  const delta = markTargetRot - markCurrentRot;
-  markCurrentRot += delta * 0.12;
-  if (markRotator) {
-    markRotator.style.transform = `rotate(${markCurrentRot.toFixed(2)}deg)`;
-  }
-  if (Math.abs(delta) > 0.05) {
-    markRAF = requestAnimationFrame(tickMark);
-  } else {
-    markCurrentRot = markTargetRot;
-    if (markRotator) markRotator.style.transform = `rotate(${markCurrentRot.toFixed(2)}deg)`;
-    markRAF = null;
-  }
-};
-
-const updateMarkTarget = () => {
-  markTargetRot = window.scrollY * 0.18;
-  if (markRAF === null) markRAF = requestAnimationFrame(tickMark);
-};
-
-window.addEventListener('scroll', updateMarkTarget, { passive: true });
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// Hero entrance animation
-requestAnimationFrame(() => {
-  const hero = document.querySelector('.hero');
-  if (hero) hero.classList.add('hero--anim');
-});
-
-// Reveal on intersect
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Stagger reveal for rooms and region items
-document.querySelectorAll('.stay__grid, .region__list').forEach(parent => {
-  const kids = parent.querySelectorAll('.reveal');
-  kids.forEach((k, i) => { k.style.transitionDelay = (i * 90) + 'ms'; });
-});
-
-// Room sliders
-document.querySelectorAll('[data-slider]').forEach(slider => {
-  const slides = slider.querySelectorAll('.room__slide');
-  const dots = slider.querySelectorAll('.slider__dot');
+  /* ── Hero rotating text ── */
+  const variants = document.querySelectorAll('.hero__variant');
   let current = 0;
+  if (variants.length > 1) {
+    setInterval(() => {
+      variants[current].classList.remove('active');
+      variants[current].classList.add('leaving');
+      const prev = current;
+      current = (current + 1) % variants.length;
+      variants[current].classList.add('active');
+      setTimeout(() => variants[prev].classList.remove('leaving'), 750);
+    }, 2800);
+  }
 
-  const goTo = (i) => {
-    slides[current].classList.remove('is-active');
-    dots[current].classList.remove('is-active');
-    current = (i + slides.length) % slides.length;
-    slides[current].classList.add('is-active');
-    dots[current].classList.add('is-active');
+  /* ── Intro hover floating images ── */
+  const introInner = document.getElementById('introInner');
+  if (introInner) {
+    const introSection = introInner.closest('.intro');
+    introSection.addEventListener('mouseenter', () => introSection.classList.add('intro--hovered'));
+    introSection.addEventListener('mouseleave', () => introSection.classList.remove('intro--hovered'));
+  }
+
+  /* ── Slider ── */
+  const track = document.getElementById('sliderTrack');
+  const items = track ? Array.from(track.querySelectorAll('.slider-item')) : [];
+  let activeIdx = 0;
+  const setActive = (idx) => {
+    items[activeIdx].classList.remove('active');
+    activeIdx = (idx + items.length) % items.length;
+    items[activeIdx].classList.add('active');
   };
+  document.getElementById('sliderPrev')?.addEventListener('click', () => setActive(activeIdx - 1));
+  document.getElementById('sliderNext')?.addEventListener('click', () => setActive(activeIdx + 1));
+  items.forEach((item, i) => item.addEventListener('click', () => setActive(i)));
 
-  slider.querySelector('.slider__prev').addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
-  slider.querySelector('.slider__next').addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
-  dots.forEach((dot, i) => dot.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); }));
-});
-
-// ===== MOBILE MENU =====
-const burger = document.getElementById('navBurger');
-const mobileMenu = document.getElementById('mobileMenu');
-
-const openMenu = () => {
-  mobileMenu.classList.add('is-open');
-  burger.classList.add('is-open');
-  burger.setAttribute('aria-expanded', 'true');
-  burger.setAttribute('aria-label', 'Menü schließen');
-  mobileMenu.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  document.addEventListener('touchmove', blockScroll, { passive: false });
-};
-
-const closeMenu = () => {
-  mobileMenu.classList.remove('is-open');
-  burger.classList.remove('is-open');
-  burger.setAttribute('aria-expanded', 'false');
-  burger.setAttribute('aria-label', 'Menü öffnen');
-  mobileMenu.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  document.removeEventListener('touchmove', blockScroll, { passive: false });
-};
-
-burger.addEventListener('click', () => {
-  mobileMenu.classList.contains('is-open') ? closeMenu() : openMenu();
-});
-
-// Close on any nav link click
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', closeMenu);
-});
-
-// Close on Escape key
-const blockScroll = e => e.preventDefault();
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) closeMenu();
-});
-
-// Reviews mobile slider (scroll-snap based)
-(function() {
-  const track = document.querySelector('.reviews__track');
-  const dots = document.querySelectorAll('.reviews__dot');
-  const prevBtn = document.querySelector('.reviews__arrow--prev');
-  const nextBtn = document.querySelector('.reviews__arrow--next');
-  if (!track) return;
-
-  const total = track.children.length;
-  let current = 0;
-
-  const updateUI = (idx) => {
-    current = Math.max(0, Math.min(idx, total - 1));
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    if (prevBtn) prevBtn.disabled = current === 0;
-    if (nextBtn) nextBtn.disabled = current === total - 1;
-  };
-
-  const goTo = (idx) => {
-    if (window.innerWidth > 680) return;
-    idx = Math.max(0, Math.min(idx, total - 1));
-    const cardWidth = track.scrollWidth / total;
-    track.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
-    updateUI(idx);
-  };
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
-
-  // Sync dots after native scroll-snap settles
-  let scrollTimer;
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      if (window.innerWidth > 680) return;
-      const cardWidth = track.scrollWidth / total;
-      const idx = Math.round(track.scrollLeft / cardWidth);
-      updateUI(idx);
-    }, 80);
-  }, { passive: true });
-
-  // Reset on resize to desktop
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 680) {
-      track.scrollLeft = 0;
-      updateUI(0);
-    }
-  });
-
-  updateUI(0);
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 })();
 </script>
 </body>
