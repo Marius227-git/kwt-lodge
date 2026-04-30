@@ -276,6 +276,81 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .bento-card--text:hover .bento-pill { border-color: var(--muted); color: oklch(78% 0.015 75); }
 
+/* ── HERO BACKGROUND IMAGE ─────────────────── */
+.hero__bg {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+}
+.hero__bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.28) contrast(1.1) saturate(0.7);
+}
+.hero__bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 50%, oklch(22% 0.04 150 / 0.5) 0%, transparent 65%),
+    linear-gradient(to right, oklch(10% 0.024 150 / 0.9) 0%, oklch(10% 0.024 150 / 0.3) 55%, oklch(10% 0.024 150 / 0.0) 100%);
+}
+
+/* ── PHOTO GALLERY STRIP ────────────────────── */
+.gallery-section {
+  padding: 0 72px 120px;
+}
+.gallery-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 36px;
+}
+.gallery-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+}
+.gallery-header h2 em { font-style: normal; color: var(--accent); }
+.gallery-header a {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); transition: color 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap; margin-left: 32px; flex-shrink: 0;
+}
+.gallery-header a:hover { color: var(--text); }
+.gallery-strip {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1.4fr 2fr;
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+}
+.gallery-strip__item {
+  border-radius: 10px; overflow: hidden; cursor: pointer;
+  position: relative;
+}
+.gallery-strip__item:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+.gallery-strip__item:nth-child(2) { grid-column: 2; grid-row: 1; }
+.gallery-strip__item:nth-child(3) { grid-column: 3; grid-row: 1; }
+.gallery-strip__item:nth-child(4) { grid-column: 4; grid-row: 1 / 3; }
+.gallery-strip__item:nth-child(5) { grid-column: 2 / 4; grid-row: 2; }
+/* Math: col1(1×2) + col2(1×1) + col3(1×1) + col4(1×2) + col2-3(2×1) = 2+1+1+2+2 = 8 = 4×2 ✓ */
+.gallery-strip__item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: contrast(1.04) saturate(0.92);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s;
+}
+.gallery-strip__item:hover img { transform: scale(1.06); filter: contrast(1.07) saturate(1.0); }
+
+@media (max-width: 960px) {
+  .gallery-section { padding: 0 28px 80px; }
+  .gallery-strip {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px 200px;
+  }
+  .gallery-strip__item:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+  .gallery-strip__item:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .gallery-strip__item:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .gallery-strip__item:nth-child(4) { grid-column: 1; grid-row: 3; }
+  .gallery-strip__item:nth-child(5) { grid-column: 2; grid-row: 3; }
+  .gallery-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .gallery-header a { margin-left: 0; }
+}
+
 /* ── SCRUB SECTION ─────────────────────────── */
 .scrub-section {
   padding: 160px 72px;
@@ -514,6 +589,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 <!-- HERO: Artistic Asymmetry -->
 <section class="hero" id="hero">
+  <div class="hero__bg">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-25.jpg" alt="">
+  </div>
   <div class="hero__left">
     <div class="hero__eyebrow">Baad · Mittelberg · 1.200 m ü. M.</div>
     <h1 class="hero__title">
@@ -530,9 +608,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
   <div class="hero__right">
     <div class="hero__img-main">
-      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-17.jpg" alt="Kleinwalsertal Lodge Außenansicht">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-35.jpg" alt="Kleinwalsertal Lodge">
       <div class="hero__img-card">
-        <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-chalet-6.jpg" alt="Chalet 6">
+        <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-ruimte-8.jpg" alt="KWT Lodge Lounge">
       </div>
     </div>
     <div class="hero__stats">
@@ -590,7 +668,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     <!-- A: 2 col × 2 row = 4 units (Chalet 6, largest) -->
     <div class="bento-card bento-a">
-      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-chalet-6.jpg" alt="Chalet 6">
+      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-appartement-4p-16.jpg" alt="Chalet 6">
       <div class="bento-card__overlay"></div>
       <div class="bento-card__content">
         <div class="bento-card__tag">Chalet 6</div>
@@ -605,7 +683,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     <!-- B: 1 col × 2 row = 2 units (Loft 4) -->
     <div class="bento-card bento-b">
-      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-loft-4.jpg" alt="Loft 4">
+      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-appartement-4p-4.jpg" alt="Loft 4">
       <div class="bento-card__overlay"></div>
       <div class="bento-card__content">
         <div class="bento-card__tag">Loft 4</div>
@@ -634,7 +712,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     <!-- D: 2 col × 1 row = 2 units (Boutique 2) -->
     <div class="bento-card bento-d">
-      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-boutique-2.jpg" alt="Boutique 2">
+      <img class="bento-card__img" src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-ruimte-9.jpg" alt="Boutique 2">
       <div class="bento-card__overlay"></div>
       <div class="bento-card__content">
         <div class="bento-card__tag">Boutique 2</div>
@@ -701,7 +779,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <!-- SPLIT: SOMMER (text left, image right) -->
 <section class="split-section split-section--rev">
   <div class="split__img" id="splitSommer">
-    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-8.jpg" alt="Wandern im Kleinwalsertal">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-3.jpg" alt="Wandern im Kleinwalsertal">
   </div>
   <div class="split__text">
     <div class="split__label">Sommerurlaub</div>
@@ -758,7 +836,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <section class="lage-section">
   <div class="lage-inner">
     <div class="lage-img">
-      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-locatie2.jpg" alt="Lage Kleinwalsertal Lodge">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-36.jpg" alt="Lage Kleinwalsertal Lodge">
     </div>
     <div class="lage-content">
       <div class="split__label">Die Lage</div>
@@ -774,6 +852,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         Anreise ansehen
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY STRIP -->
+<section class="gallery-section">
+  <div class="gallery-header">
+    <h2>Eindrücke aus der <em>Lodge.</em></h2>
+    <a href="https://www.kleinwalsertallodge.com/bilder">
+      Alle Bilder ansehen
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-strip__item">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-19.jpg" alt="KWT Lodge Außen">
+    </div>
+    <div class="gallery-strip__item">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-appartement-4p-3.jpg" alt="Wohnzimmer">
+    </div>
+    <div class="gallery-strip__item">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-ruimte-11.jpg" alt="KWT Lodge Innen">
+    </div>
+    <div class="gallery-strip__item">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-20.jpg" alt="KWT Lodge Panorama">
+    </div>
+    <div class="gallery-strip__item">
+      <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-appartement-4p-8.jpg" alt="Küche & Wohnen">
     </div>
   </div>
 </section>
