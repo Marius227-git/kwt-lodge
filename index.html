@@ -177,81 +177,58 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .mobile-menu__phone:hover { color: var(--accent); }
 
-/* ── HERO — Artistic Asymmetry ─────────────── */
+/* ── HERO — Cinematic Full-Bleed ────────────── */
 .hero {
   min-height: 100vh;
-  display: grid; grid-template-columns: 55fr 45fr;
-  align-items: center; gap: 0;
-  padding: 128px 72px 88px;
+  display: flex; align-items: flex-end;
   position: relative; overflow: hidden;
 }
-.hero::before {
+
+/* Background image: building clearly visible */
+.hero__bg img {
+  filter: brightness(0.72) contrast(1.08) saturate(0.88);
+  object-position: center 40%;
+}
+
+/* Overlay: only a bottom gradient + faint top vignette for nav */
+.hero__bg::after {
   content: '';
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse 65% 90% at 85% 50%, oklch(22% 0.04 150 / 0.45) 0%, transparent 65%);
-  pointer-events: none;
+  background:
+    linear-gradient(to bottom, oklch(10% 0.024 150 / 0.35) 0%, transparent 22%),
+    linear-gradient(to top,    oklch(10% 0.024 150 / 0.95) 0%,
+                               oklch(10% 0.024 150 / 0.60) 28%,
+                               oklch(10% 0.024 150 / 0.08) 58%,
+                               transparent 100%);
 }
-.hero__left { position: relative; z-index: 2; padding-right: 48px; }
+
+/* Text block anchored to bottom */
+.hero__content {
+  position: relative; z-index: 2;
+  width: 100%; padding: 0 72px 80px;
+  max-width: 880px;
+}
 
 .hero__eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
   font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 36px;
+  color: oklch(80% 0.01 75 / 0.7); margin-bottom: 28px;
 }
 .hero__eyebrow::before {
   content: ''; display: block; width: 28px; height: 1px; background: var(--accent);
 }
 
 .hero__title {
-  font-size: clamp(3.4rem, 5vw, 5.8rem);
-  font-weight: 900; line-height: 0.98; letter-spacing: -0.03em;
-  color: var(--text); margin-bottom: 32px; max-width: 660px;
+  font-size: clamp(3.2rem, 6.5vw, 7rem);
+  font-weight: 900; line-height: 0.95; letter-spacing: -0.035em;
+  color: var(--text); margin-bottom: 28px;
 }
-.hero__title-img {
-  display: inline-block; width: 130px; height: 60px;
-  border-radius: 100px; overflow: hidden;
-  vertical-align: middle; margin: 0 14px;
-  position: relative; top: -3px;
-  border: 2px solid oklch(30% 0.02 150);
-  flex-shrink: 0;
-}
-.hero__title-img img { width: 100%; height: 100%; object-fit: cover; }
 
 .hero__sub {
-  font-size: 1.05rem; font-weight: 300; line-height: 1.72;
-  color: var(--muted); max-width: 440px; margin-bottom: 52px;
+  font-size: 1rem; font-weight: 300; line-height: 1.7;
+  color: oklch(78% 0.01 75 / 0.85); max-width: 480px; margin-bottom: 44px;
 }
 .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-.hero__right {
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 20px;
-}
-.hero__img-main {
-  width: 100%; max-width: 520px; height: 500px;
-  border-radius: 18px; overflow: hidden; position: relative;
-}
-.hero__img-main img {
-  width: 100%; height: 100%; object-fit: cover;
-  filter: contrast(1.06) saturate(0.88);
-}
-.hero__img-card {
-  position: absolute; bottom: -28px; left: -68px;
-  width: 200px; height: 150px;
-  border-radius: 14px; overflow: hidden;
-  border: 3px solid var(--bg);
-  box-shadow: 0 28px 72px oklch(0% 0 0 / 0.55);
-}
-.hero__img-card img { width: 100%; height: 100%; object-fit: cover; }
-
-.hero__stats { display: flex; gap: 36px; padding-right: 8px; }
-.hero__stat-num {
-  font-size: 2rem; font-weight: 900; line-height: 1; color: var(--text);
-}
-.hero__stat-label {
-  font-size: 0.7rem; font-weight: 400; color: var(--muted);
-  letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px;
-}
 
 /* ── MARQUEE ────────────────────────────────── */
 .marquee-section {
@@ -378,17 +355,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .hero__bg {
   position: absolute; inset: 0; z-index: 0;
   overflow: hidden;
-}
-.hero__bg img {
-  width: 100%; height: 100%; object-fit: cover;
-  filter: brightness(0.28) contrast(1.1) saturate(0.7);
-}
-.hero__bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 60% 80% at 85% 50%, oklch(22% 0.04 150 / 0.5) 0%, transparent 65%),
-    linear-gradient(to right, oklch(10% 0.024 150 / 0.9) 0%, oklch(10% 0.024 150 / 0.3) 55%, oklch(10% 0.024 150 / 0.0) 100%);
 }
 
 /* ── PHOTO GALLERY STRIP ────────────────────── */
@@ -636,12 +602,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .nav__links { display: none; }
   .nav__cta { display: none; }
   .nav__burger { display: flex; }
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 108px 28px 64px;
+  .hero__content {
+    padding: 0 28px 64px;
+    max-width: 100%;
   }
-  .hero__right { display: none; }
-  .hero__left { padding-right: 0; }
+  .hero__title {
+    font-size: clamp(2.6rem, 10vw, 4.5rem);
+  }
   .bento-section { padding: 80px 28px; }
   .bento-grid {
     grid-template-columns: 1fr 1fr;
@@ -728,16 +695,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </div>
 </div>
 
-<!-- HERO: Artistic Asymmetry -->
+<!-- HERO: Cinematic Full-Bleed -->
 <section class="hero" id="hero">
   <div class="hero__bg">
-    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-25.jpg" alt="">
+    <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-17.jpg" alt="Kleinwalsertal Lodge von außen">
   </div>
-  <div class="hero__left">
+  <div class="hero__content">
     <div class="hero__eyebrow">Baad · Mittelberg · 1.200 m ü. M.</div>
-    <h1 class="hero__title">
-      Acht<span class="hero__title-img"><img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-loft-4.jpg" alt=""></span>Wohnungen.<br>Ein Tal.
-    </h1>
+    <h1 class="hero__title">Acht Wohnungen.<br>Ein Tal.</h1>
     <p class="hero__sub">Modern eingerichtete Ferienwohnungen im ruhigsten Winkel des Kleinwalsertals — direkt auf der Piste im Winter, mitten in den Wanderwegen im Sommer.</p>
     <div class="hero__actions">
       <a href="https://www.kleinwalsertallodge.com/unterkunft" class="btn-primary">
@@ -745,28 +710,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
       <a href="mailto:info@kleinwalsertallodge.com" class="btn-ghost">Anfrage senden</a>
-    </div>
-  </div>
-  <div class="hero__right">
-    <div class="hero__img-main">
-      <img src="https://www.kleinwalsertallodge.com/pics_site/kleinwalsertal-lodge-35.jpg" alt="Kleinwalsertal Lodge">
-      <div class="hero__img-card">
-        <img src="https://www.kleinwalsertallodge.com/pics_site/kwt-lodge-ruimte-8.jpg" alt="KWT Lodge Lounge">
-      </div>
-    </div>
-    <div class="hero__stats">
-      <div class="hero__stat">
-        <div class="hero__stat-num">8</div>
-        <div class="hero__stat-label">Wohnungen</div>
-      </div>
-      <div class="hero__stat">
-        <div class="hero__stat-num">4,9</div>
-        <div class="hero__stat-label">Bewertung</div>
-      </div>
-      <div class="hero__stat">
-        <div class="hero__stat-num">seit 17</div>
-        <div class="hero__stat-label">Eröffnet</div>
-      </div>
     </div>
   </div>
 </section>
@@ -1098,11 +1041,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 gsap.registerPlugin(ScrollTrigger);
 
 /* ── Hero entrance ─────────────────────────── */
-gsap.set('.hero__left', { opacity: 0, y: 52 });
-gsap.set('.hero__right', { opacity: 0, x: 56 });
-
-gsap.to('.hero__left',  { opacity: 1, y: 0, duration: 1.2, ease: 'power4.out', delay: 0.15 });
-gsap.to('.hero__right', { opacity: 1, x: 0, duration: 1.4, ease: 'power4.out', delay: 0.45 });
+gsap.set('.hero__content', { opacity: 0, y: 52 });
+gsap.to('.hero__content', { opacity: 1, y: 0, duration: 1.4, ease: 'power4.out', delay: 0.2 });
 
 /* ── Section header reveals ────────────────── */
 gsap.utils.toArray('.section-header').forEach(el => {
