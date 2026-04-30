@@ -79,6 +79,104 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .nav__cta:hover { background: var(--accent); color: var(--text); }
 
+/* ── HAMBURGER BUTTON ───────────────────────── */
+.nav__burger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  width: 36px; height: 36px; gap: 0;
+  background: none; border: none; cursor: pointer; padding: 6px;
+  flex-shrink: 0;
+}
+.nav__burger-bar {
+  display: block; width: 20px; height: 1.5px;
+  background: var(--text); border-radius: 2px;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease,
+              width 0.3s ease;
+}
+.nav__burger-bar:nth-child(1) { margin-bottom: 5px; }
+.nav__burger-bar:nth-child(3) { margin-top: 5px; }
+
+.nav__burger.is-open .nav__burger-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.nav__burger.is-open .nav__burger-bar:nth-child(2) {
+  opacity: 0; transform: scaleX(0);
+}
+.nav__burger.is-open .nav__burger-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── MOBILE FULL-SCREEN MENU ────────────────── */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 998;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  padding: 0;
+  opacity: 0; pointer-events: none;
+  overflow: hidden;
+}
+.mobile-menu.is-open { pointer-events: all; }
+
+.mobile-menu__inner {
+  display: flex; flex-direction: column;
+  height: 100%;
+  padding: 120px 40px 48px;
+}
+
+.mobile-menu__nav {
+  display: flex; flex-direction: column;
+  gap: 0; flex: 1;
+}
+.mobile-menu__nav a {
+  display: flex; align-items: baseline; gap: 20px;
+  font-size: clamp(3rem, 13vw, 5.5rem);
+  font-weight: 900; line-height: 1.08;
+  letter-spacing: -0.03em; color: var(--text);
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(28px);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.mobile-menu__nav a:first-child { border-top: 1px solid var(--line); }
+.mobile-menu__nav a:hover { color: var(--accent); }
+
+.mobile-menu__num {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase;
+  flex-shrink: 0; position: relative; top: -0.15em;
+}
+
+.mobile-menu__sub {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-top: 40px;
+  opacity: 0; transform: translateY(16px);
+}
+.mobile-menu__sub a {
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.mobile-menu__sub a:hover { color: var(--text); }
+
+.mobile-menu__contact {
+  border-top: 1px solid var(--line); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  opacity: 0;
+}
+.mobile-menu__addr {
+  font-size: 0.78rem; color: var(--muted); font-weight: 300;
+  line-height: 1.6;
+}
+.mobile-menu__phone {
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--text); letter-spacing: 0.04em;
+  text-decoration: none; transition: color 0.2s;
+}
+.mobile-menu__phone:hover { color: var(--accent); }
+
 /* ── HERO — Artistic Asymmetry ─────────────── */
 .hero {
   min-height: 100vh;
@@ -534,8 +632,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* ── RESPONSIVE ─────────────────────────────── */
 @media (max-width: 960px) {
-  .nav { gap: 16px; padding: 11px 18px; }
+  .nav { gap: 12px; padding: 10px 16px; }
   .nav__links { display: none; }
+  .nav__cta { display: none; }
+  .nav__burger { display: flex; }
   .hero {
     grid-template-columns: 1fr;
     padding: 108px 28px 64px;
@@ -585,7 +685,48 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     <a href="https://www.kleinwalsertallodge.com/uber-uns">Über uns</a>
   </div>
   <a href="tel:+436991616277" class="nav__cta">Anfragen</a>
+  <button class="nav__burger" id="menuOpen" aria-label="Menü öffnen" aria-expanded="false">
+    <span class="nav__burger-bar"></span>
+    <span class="nav__burger-bar"></span>
+    <span class="nav__burger-bar"></span>
+  </button>
 </nav>
+
+<!-- MOBILE FULL-SCREEN MENU -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu__inner">
+    <nav class="mobile-menu__nav" id="menuLinks">
+      <a href="https://www.kleinwalsertallodge.com/unterkunft">
+        <span class="mobile-menu__num">01</span>Wohnungen
+      </a>
+      <a href="https://www.kleinwalsertallodge.com/aktivitaten">
+        <span class="mobile-menu__num">02</span>Aktivitäten
+      </a>
+      <a href="https://www.kleinwalsertallodge.com/uber-uns">
+        <span class="mobile-menu__num">03</span>Über uns
+      </a>
+      <a href="https://www.kleinwalsertallodge.com/kontakt">
+        <span class="mobile-menu__num">04</span>Kontakt
+      </a>
+    </nav>
+    <div class="mobile-menu__sub" id="menuSub">
+      <a href="https://www.kleinwalsertallodge.com/bilder">
+        Bilder ansehen
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="https://www.kleinwalsertallodge.com/anreise">
+        Anreise
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="mobile-menu__contact" id="menuContact">
+      <div class="mobile-menu__addr">
+        Baad 18 · 6993 Mittelberg<br>Österreich
+      </div>
+      <a href="tel:+436991616277" class="mobile-menu__phone">+43 699 1616 2277</a>
+    </div>
+  </div>
+</div>
 
 <!-- HERO: Artistic Asymmetry -->
 <section class="hero" id="hero">
@@ -1069,6 +1210,84 @@ gsap.utils.toArray('.lage-fact').forEach((el, i) => {
     opacity: 0, y: 24, duration: 0.75, ease: 'power3.out', delay: i * 0.07
   });
 });
+
+/* ── MOBILE MENU ───────────────────────────── */
+(function () {
+  const menu    = document.getElementById('mobileMenu');
+  const burger  = document.getElementById('menuOpen');
+  const links   = document.querySelectorAll('#menuLinks a');
+  const sub     = document.getElementById('menuSub');
+  const contact = document.getElementById('menuContact');
+  let isOpen    = false;
+
+  /* Set initial GSAP state so elements don't flash */
+  gsap.set(links,   { opacity: 0, y: 28 });
+  gsap.set(sub,     { opacity: 0, y: 16 });
+  gsap.set(contact, { opacity: 0 });
+
+  function openMenu() {
+    if (isOpen) return;
+    isOpen = true;
+    burger.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const tl = gsap.timeline();
+    tl.to(menu, { opacity: 1, duration: 0.38, ease: 'power3.out' })
+      .to(links, {
+        opacity: 1, y: 0,
+        duration: 0.52, ease: 'power3.out',
+        stagger: 0.07
+      }, '-=0.18')
+      .to(sub, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '-=0.2')
+      .to(contact, { opacity: 1, duration: 0.35, ease: 'power3.out' }, '-=0.25');
+  }
+
+  function closeMenu(cb) {
+    if (!isOpen) return;
+    isOpen = false;
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        /* Reset for next open */
+        gsap.set(links,   { opacity: 0, y: 28 });
+        gsap.set(sub,     { opacity: 0, y: 16 });
+        gsap.set(contact, { opacity: 0 });
+        if (cb) cb();
+      }
+    });
+    tl.to([contact, sub], { opacity: 0, duration: 0.22, ease: 'power3.in', stagger: 0.04 })
+      .to(links, { opacity: 0, y: 18, duration: 0.28, ease: 'power3.in', stagger: { each: 0.05, from: 'end' } }, '-=0.1')
+      .to(menu, { opacity: 0, duration: 0.3, ease: 'power3.in' }, '-=0.1');
+  }
+
+  burger.addEventListener('click', () => isOpen ? closeMenu() : openMenu());
+
+  /* Close when a nav link is tapped — navigate after fade-out */
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href && !href.startsWith('#')) {
+        e.preventDefault();
+        closeMenu(() => { window.location.href = href; });
+      } else {
+        closeMenu();
+      }
+    });
+  });
+
+  /* Close on Escape */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen) closeMenu();
+  });
+}());
 </script>
 </body>
 </html>
